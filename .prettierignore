@@ -1,7 +1,6 @@
 # Ignore artifacts:
 dist
 .astro
-coverage
 
 public
 
