@@ -12,6 +12,8 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     published: z.coerce.date(),
+    /** Last substantive revision; drives dateModified and sitemap lastmod. */
+    updated: z.coerce.date().optional(),
     lang: z.enum(['en', 'id']),
     keywords: z.array(z.string()).default([]),
   }),

@@ -1,5 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "astro",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "redirects": [
+    {
+      "source": "/blog/ai-nggak-gantiin-kamu---yang-digantikan-itu-cara-kerjamu",
+      "destination": "/blog/ai-nggak-gantiin-kamu-tapi-cara-kerjamu",
+      "permanent": true
+    },
+    {
+      "source": "/blog/simplify-react-query-with-default-queryfn---a-clean-approach",
+      "destination": "/blog/react-query-default-queryfn",
+      "permanent": true
+    }
+  ]
 }

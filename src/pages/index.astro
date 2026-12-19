@@ -3,12 +3,13 @@ import HomeHero from '~/components/HomeHero.astro';
 import PostGrid from '~/components/PostGrid.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { getPosts } from '~/lib/posts';
+import { personSchema, websiteSchema } from '~/lib/schema';
 import { labelChip, labelLink } from '~/lib/ui';
 
 const latest = (await getPosts()).slice(0, 3);
 ---
 
-<BaseLayout>
+<BaseLayout schema={[websiteSchema(), personSchema()]}>
   <HomeHero />
   <section aria-labelledby="latest-title" class="pt-4">
     <div class="flex h-11 items-center justify-between">

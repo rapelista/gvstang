@@ -3,11 +3,12 @@ import { formatDate, isoDate } from '~/lib/date';
 
 interface Props {
   published: Date;
+  updated?: Date;
   readingMinutes: number;
   lang: 'en' | 'id';
 }
 
-const { published, readingMinutes, lang } = Astro.props;
+const { published, updated, readingMinutes, lang } = Astro.props;
 
 const row =
   'flex gap-x-2 border-l border-border pl-4 first:border-l-0 first:pl-0 lg:block lg:border-t lg:border-l-0 lg:py-3 lg:pl-0';
@@ -22,6 +23,14 @@ const dd = 'text-foreground lg:mt-1';
       <time datetime={isoDate(published)}>{formatDate(published)}</time>
     </dd>
   </div>
+  {updated && (
+    <div class={row}>
+      <dt class={dt}>Updated</dt>
+      <dd class={dd}>
+        <time datetime={isoDate(updated)}>{formatDate(updated)}</time>
+      </dd>
+    </div>
+  )}
   <div class={row}>
     <dt class={dt}>Reading</dt>
     <dd class={dd}>{readingMinutes} min</dd>

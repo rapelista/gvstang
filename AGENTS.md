@@ -29,7 +29,19 @@ src/content/blog/*.md
   Its output goes to `Toc.astro`, which renders itself recursively via
   `Astro.self`.
 - `pages/feed.xml.ts` builds RSS with `@astrojs/rss`. `@astrojs/sitemap`
-  generates `sitemap-index.xml`, which `public/robots.txt` references.
+  generates `sitemap-index.xml`, which `public/robots.txt` references. The
+  sitemap omits tag archives and takes `lastmod` from post `updated` (else
+  `published`) dates, which `astro.config.mjs` reads straight from the Markdown
+  frontmatter.
+- `pages/og/[slug].png.ts` renders each post's 1200×630 social card at build
+  time (`src/lib/og.ts`: satori → `@resvg/resvg-js`, Bricolage Grotesque from
+  `@fontsource/bricolage-grotesque` plus local Plex Mono). Its colours are hex
+  copies of the `globals.css` tokens; keep them in sync. Other pages use
+  `public/og.png`.
+- SEO: pages pass `description`, `lang`, `noindex`, and `schema` (JSON-LD nodes
+  from `src/lib/schema.ts`) to `BaseLayout`, which hands them to `BaseHead`. Tag
+  pages with fewer than 2 posts are `noindex`. A `noindex` page has no
+  canonical.
 - Client JS has a hard budget of two scripts:
   - `Toc.astro`: a bundled `<script>` with an IntersectionObserver scroll-spy
     that sets `aria-current="location"`.
@@ -40,17 +52,17 @@ src/content/blog/*.md
 
 ## Key Directories
 
-| Path                              | Purpose                                                                                     |
-| --------------------------------- | ------------------------------------------------------------------------------------------- |
-| `src/content/blog/`               | Posts (`.md`). The filename is the URL slug.                                                |
-| `src/pages/`                      | Routes: `index`, `404`, `feed.xml.ts`, `blog/index`, `blog/[slug]`, `blog/tags/[tag]`       |
-| `src/components/`                 | PascalCase `.astro` components (`PostCard`, `PostGrid`, `PageHeader`, `Toc`, …)             |
-| `src/layouts/`                    | `BaseLayout.astro`, the single page shell                                                   |
-| `src/lib/`                        | Pure TS helpers: `posts`, `toc`, `date`, `url`, `ui` (class strings), `constants` (`WORDS`) |
-| `src/configs/site.ts`             | `SITE` constant: name, url, description, author, keywords, social links                     |
-| `src/styles/globals.css`          | The only CSS entry: Tailwind v4 import, tokens, prose and code-block styling                |
-| `src/assets/fonts/ibm-plex-mono/` | Local Plex Mono WOFF2 subsets (Latin1 + Pi)                                                 |
-| `public/`                         | `og.png`, `manifest.webmanifest`, `robots.txt`                                              |
+| Path                              | Purpose                                                                                                         |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `src/content/blog/`               | Posts (`.md`). The filename is the URL slug.                                                                    |
+| `src/pages/`                      | Routes: `index`, `404`, `feed.xml.ts`, `blog/index`, `blog/[slug]`, `blog/tags/[tag]`                           |
+| `src/components/`                 | PascalCase `.astro` components (`PostCard`, `PostGrid`, `PageHeader`, `Toc`, …)                                 |
+| `src/layouts/`                    | `BaseLayout.astro`, the single page shell                                                                       |
+| `src/lib/`                        | Pure TS helpers: `posts`, `toc`, `date`, `url`, `schema` (JSON-LD), `ui` (class strings), `constants` (`WORDS`) |
+| `src/configs/site.ts`             | `SITE` constant: name, url, description, author, keywords, social links                                         |
+| `src/styles/globals.css`          | The only CSS entry: Tailwind v4 import, tokens, prose and code-block styling                                    |
+| `src/assets/fonts/ibm-plex-mono/` | Local Plex Mono WOFF2 subsets (Latin1 + Pi)                                                                     |
+| `public/`                         | `og.png`, favicons (`favicon.svg` source, PNG/ICO renders), `manifest.webmanifest`, `robots.txt`                |
 
 ## Development Commands
 
@@ -148,13 +160,17 @@ through to `src/pages/404.astro`, which is `noindex`.
 ## Adding a Blog Post
 
 Create `src/content/blog/<lowercase-hyphenated-slug>.md`. The filename becomes
-`/blog/<slug>`.
+`/blog/<slug>`. Keep slugs short and free of `---`. Renaming a published post
+needs a `permanent` redirect in `vercel.json`. Aim for a title of at most 50
+characters (the " — Gvstang" suffix brings it to about 60) and a description of
+at most 160.
 
 ```md
 ---
 title: Simplify React Query with a Default queryFn
 description: One or two sentences, used for cards and the meta description.
 published: 2026-12-19
+updated: 2027-01-05 # optional; set only after a substantive revision
 lang: en # required: en | id
 keywords: # optional; each one becomes a tag (/blog/tags/react-query)
   - React Query
@@ -183,8 +199,9 @@ the body with `# Title`.
 - `src/content.config.ts` holds the post schema.
 - `src/lib/posts.ts` holds all post and tag queries. Add new queries there, not
   in pages.
-- `src/components/BaseHead.astro` holds the title pattern `"<title> — Gvstang"`,
-  the canonical URL, OG (`/og.png`), RSS, sitemap, and `<Font>` tags.
+- `src/components/BaseHead.astro` holds the title pattern `"<title> — Gvstang"`
+  (homepage: `SITE.title`), the canonical URL, robots, OG/Twitter (`/og.png`),
+  favicons, RSS, sitemap, JSON-LD, and `<Font>` tags.
 - `eslint.config.mjs`, `.prettierrc`, and `tsconfig.json` are the tool configs.
   `tsconfig.json` uses `astro/tsconfigs/strict` and the `~/*` path alias.
 

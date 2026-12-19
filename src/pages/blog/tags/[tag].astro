@@ -4,8 +4,11 @@ import type { GetStaticPaths } from 'astro';
 import PageHeader from '~/components/PageHeader.astro';
 import PostGrid from '~/components/PostGrid.astro';
 import TagFilter from '~/components/TagFilter.astro';
+import { SITE } from '~/configs/site';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { getAllTags, getPostsByTag, type TagWithCount } from '~/lib/posts';
+import { breadcrumbSchema } from '~/lib/schema';
+import { pagePath } from '~/lib/url';
 
 export const getStaticPaths = (async () => {
   const tags = await getAllTags();
@@ -17,15 +20,27 @@ interface Props {
   tag: TagWithCount;
 }
 
+/** Tag archives listing fewer posts are thin near-duplicates: noindex them. */
+const MIN_POSTS_TO_INDEX = 2;
+
 const { tag } = Astro.props;
 const posts = await getPostsByTag(tag.slug);
 const n = posts.length;
 const countLabel = `${n} ${n === 1 ? 'post' : 'posts'}`;
+const titles = posts.map((post) => post.data.title).join('; ');
 ---
 
 <BaseLayout
   title={`Posts tagged “${tag.label}”`}
-  description={`Articles about ${tag.label} on Gvstang.`}
+  description={`${countLabel} about ${tag.label} on ${SITE.name}, ${SITE.author}’s software engineering blog: ${titles}.`}
+  noindex={n < MIN_POSTS_TO_INDEX}
+  schema={[
+    breadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: tag.label, path: pagePath(Astro.url) },
+    ]),
+  ]}
 >
   <PageHeader kicker={['Tag', countLabel]} title={tag.label} uppercase />
   <TagFilter tags={await getAllTags()} current={tag.slug} />

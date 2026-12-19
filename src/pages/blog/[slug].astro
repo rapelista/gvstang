@@ -12,8 +12,10 @@ import {
   getReadingMinutes,
   type Post,
 } from '~/lib/posts';
+import { blogPostingSchema, breadcrumbSchema } from '~/lib/schema';
 import { buildToc } from '~/lib/toc';
 import { labelChip, labelLink } from '~/lib/ui';
+import { absoluteUrl, pagePath } from '~/lib/url';
 
 export const getStaticPaths = (async () => {
   const posts = await getPosts();
@@ -26,16 +28,30 @@ interface Props {
 }
 
 const { post } = Astro.props;
-const { title, description, lang, published, keywords } = post.data;
+const { title, description, lang, published, updated, keywords } = post.data;
 const { Content, headings } = await render(post);
+const path = pagePath(Astro.url);
+// Rendered by src/pages/og/[slug].png.ts.
+const image = { src: `/og/${post.id}.png`, alt: title };
 ---
 
 <BaseLayout
   title={title}
   description={description}
   type="article"
+  lang={lang}
   published={published}
+  modified={updated}
   tags={keywords}
+  image={image}
+  schema={[
+    blogPostingSchema(post, absoluteUrl(path), image.src),
+    breadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: title, path },
+    ]),
+  ]}
 >
   <article>
     <PostHeader
@@ -48,6 +64,7 @@ const { Content, headings } = await render(post);
       <div class="flex flex-col gap-y-6 lg:col-span-3 lg:gap-y-10">
         <PostMeta
           published={published}
+          updated={updated}
           readingMinutes={getReadingMinutes(post)}
           lang={lang}
         />

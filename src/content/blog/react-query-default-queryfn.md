@@ -1,14 +1,14 @@
 ---
 description:
-  Tired of writing the same queryFn over and over? Here's a simple trick I use
-  to make React Query cleaner and more DRY. No more repetitive fetch logic —
-  just clean, type-safe code that scales! 🚀
-title: Simplify React Query with Default queryFn — A Clean Approach
+  Stop repeating queryFn in every useQuery. Set a typed default queryFn on the
+  QueryClient and derive requests from query keys for cleaner React Query code.
+title: 'Simplify React Query: a typed default queryFn'
 published: 2025-09-26
 lang: en
 keywords:
   - TypeScript
   - React Query
+  - TanStack Query
 ---
 
 Ever found yourself writing the same `queryFn` over and over again in every

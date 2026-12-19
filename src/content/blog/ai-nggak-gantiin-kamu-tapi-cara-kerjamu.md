@@ -1,10 +1,9 @@
 ---
 description:
-  Ketakutan soal "AI bakal gantiin pekerjaan kita" itu framing-nya keliru. Yang
-  terjadi jauh lebih gradual — dan justru karena itu lebih mudah terlewat. Ini
-  recap dari satu tahun mengamati bagaimana AI benar-benar mengubah cara tim
-  bekerja. 🤖
-title: AI Nggak Gantiin Kamu — Yang Digantikan Itu Cara Kerjamu
+  AI tidak menggantikan pekerjaanmu — yang berubah adalah cara tim bekerja.
+  Recap satu tahun mengamati capacity gap, hiring, dan redesign workflow karena
+  AI.
+title: AI Nggak Gantiin Kamu, tapi Cara Kerjamu
 published: 2026-08-01
 lang: id
 keywords:

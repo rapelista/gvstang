@@ -4,13 +4,23 @@ import PostGrid from '~/components/PostGrid.astro';
 import TagFilter from '~/components/TagFilter.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { getAllTags, getPosts } from '~/lib/posts';
+import { breadcrumbSchema } from '~/lib/schema';
 
 const posts = await getPosts();
 const n = posts.length;
 const countLabel = `${n} ${n === 1 ? 'post' : 'posts'}`;
 ---
 
-<BaseLayout title="Blog">
+<BaseLayout
+  title="Blog: notes on frontend, TypeScript, React and AI"
+  description="Every post on Gvstang by Farih Akmal Haqiqi: practical notes on frontend, TypeScript, React Query, AI and developer workflow, in English and Indonesian."
+  schema={[
+    breadcrumbSchema([
+      { name: 'Home', path: '/' },
+      { name: 'Blog', path: '/blog' },
+    ]),
+  ]}
+>
   <PageHeader kicker={['Archive', countLabel]} title="Blog" />
   <TagFilter tags={await getAllTags()} />
   <PostGrid posts={posts} headingLevel={2} emptyText="No posts yet." />

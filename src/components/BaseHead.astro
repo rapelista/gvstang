@@ -2,29 +2,45 @@
 import { Font } from 'astro:assets';
 
 import { SITE } from '~/configs/site';
-import { pagePath } from '~/lib/url';
+import { toJsonLd, type JsonLd } from '~/lib/schema';
+import { absoluteUrl, pagePath } from '~/lib/url';
 
 export interface Props {
   title?: string;
   description?: string;
   type?: 'website' | 'article';
+  /** Language of the page's main content (posts); drives `og:locale`. */
+  lang?: 'en' | 'id';
   published?: Date;
+  /** Posts only: the frontmatter `updated` date. */
+  modified?: Date;
   tags?: string[];
+  /** Social card; same size as `SITE.image`. Defaults to the site card. */
+  image?: { src: string; alt: string };
+  /** Also drops the canonical/og:url: a noindex page has no canonical. */
   noindex?: boolean;
+  /** schema.org nodes, emitted as one JSON-LD `@graph`. */
+  schema?: JsonLd[];
 }
 
 const {
   title,
   description = SITE.description,
   type = 'website',
+  lang = 'en',
   published,
+  modified,
   tags,
+  image = SITE.image,
   noindex = false,
+  schema,
 } = Astro.props;
 
-const fullTitle = title ? `${title} — ${SITE.name}` : SITE.name;
-const canonical = new URL(pagePath(Astro.url), SITE.url);
-const ogImage = new URL('/og.png', SITE.url);
+const OG_LOCALES = { en: 'en_US', id: 'id_ID' } as const;
+
+const fullTitle = title ? `${title} — ${SITE.name}` : SITE.title;
+const canonical = absoluteUrl(pagePath(Astro.url));
+const ogImage = absoluteUrl(image.src);
 const keywords = (tags ?? SITE.keywords).join(', ');
 ---
 
@@ -34,25 +50,41 @@ const keywords = (tags ?? SITE.keywords).join(', ');
 <meta name="description" content={description} />
 <meta name="keywords" content={keywords} />
 <meta name="author" content={SITE.author} />
-<link rel="canonical" href={canonical} />
-{noindex && <meta name="robots" content="noindex" />}
+{noindex ? (
+  <meta name="robots" content="noindex" />
+) : (
+  <>
+    <link rel="canonical" href={canonical} />
+    <meta name="robots" content="max-image-preview:large" />
+  </>
+)}
 
 <meta property="og:site_name" content={SITE.name} />
-<meta property="og:title" content={title ?? SITE.name} />
+<meta property="og:title" content={title ?? SITE.title} />
 <meta property="og:description" content={description} />
 <meta property="og:type" content={type} />
-<meta property="og:url" content={canonical} />
+<meta property="og:locale" content={OG_LOCALES[lang]} />
+{!noindex && <meta property="og:url" content={canonical} />}
 <meta property="og:image" content={ogImage} />
-<meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content={String(SITE.image.width)} />
+<meta property="og:image:height" content={String(SITE.image.height)} />
+<meta property="og:image:alt" content={image.alt} />
 {type === 'article' && published && (
   <meta property="article:published_time" content={published.toISOString()} />
+)}
+{type === 'article' && modified && (
+  <meta property="article:modified_time" content={modified.toISOString()} />
 )}
 {type === 'article' &&
   tags?.map((tag) => <meta property="article:tag" content={tag} />)}
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image:alt" content={image.alt} />
 
 <meta name="theme-color" content="#0b0b0b" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/manifest.webmanifest" />
 <link
   rel="alternate"
@@ -61,6 +93,9 @@ const keywords = (tags ?? SITE.keywords).join(', ');
   href="/feed.xml"
 />
 <link rel="sitemap" href="/sitemap-index.xml" />
+{schema && (
+  <script is:inline type="application/ld+json" set:html={toJsonLd(schema)} />
+)}
 
 <Font cssVariable="--font-display" preload />
 <Font cssVariable="--font-sans" preload />
