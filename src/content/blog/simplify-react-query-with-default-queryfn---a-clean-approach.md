@@ -1,6 +1,4 @@
 ---
-authors:
-  name: Farih Akmal Haqiqi
 description:
   Tired of writing the same queryFn over and over? Here's a simple trick I use
   to make React Query cleaner and more DRY. No more repetitive fetch logic —

@@ -14,7 +14,6 @@ const blog = defineCollection({
     published: z.coerce.date(),
     lang: z.enum(['en', 'id']),
     keywords: z.array(z.string()).default([]),
-    authors: z.object({ name: z.string() }).optional(),
   }),
 });
 

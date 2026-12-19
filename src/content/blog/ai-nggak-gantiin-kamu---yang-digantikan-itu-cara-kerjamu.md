@@ -1,6 +1,4 @@
 ---
-authors:
-  name: Farih Akmal Haqiqi
 description:
   Ketakutan soal "AI bakal gantiin pekerjaan kita" itu framing-nya keliru. Yang
   terjadi jauh lebih gradual — dan justru karena itu lebih mudah terlewat. Ini
