@@ -1,7 +1,7 @@
 export const SITE = {
   name: 'Gvstang',
   url: 'https://akmal.is-a.dev',
-  description: 'A technical blog about frontend, TypeScript, and React.',
+  description: 'Notes on building software, and the craft behind it.',
   author: 'Farih Akmal Haqiqi',
   keywords: [
     'gvstang',

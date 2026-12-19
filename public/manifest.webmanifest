@@ -1,7 +1,7 @@
 {
   "name": "Gvstang",
   "short_name": "Gvstang",
-  "description": "A technical blog about frontend, TypeScript, and React.",
+  "description": "Notes on building software, and the craft behind it.",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#0b0b0b",
