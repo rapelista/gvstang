@@ -64,11 +64,6 @@ pnpm lint             # eslint . --max-warnings 0
 pnpm format           # prettier --write .  (WRITES; use `pnpm exec prettier --check <files>` to verify)
 ```
 
-> **Warning:** `node_modules/` may still be the Next.js-era install: ESLint 9,
-> `eslint-plugin-astro` missing, `astro` binary missing, and stray
-> `remark-*`/`rehype-slug` packages. If `pnpm check` or `pnpm lint` fails with
-> "command not found" or `ERR_MODULE_NOT_FOUND`, run `pnpm install` first.
-
 ## Code Conventions & Common Patterns
 
 **Formatting** (`.prettierrc`): single quotes, semicolons, trailing commas,
@@ -195,8 +190,9 @@ the body with `# Title`.
 
 ## Runtime/Tooling Preferences
 
-- **pnpm only** (`packageManager: pnpm@10.15.1`) and Node `>=22.23.4`. `.npmrc`
-  hoists `*eslint*` packages.
+- **pnpm only** (`packageManager: pnpm@10.15.1`) and Node `>=22.23.4`. No
+  `.npmrc`; default pnpm isolation, so every package a config imports must be a
+  direct dependency.
 - **TypeScript is pinned to `~6.0.3`**: `typescript-eslint` 8.76 requires TS
   `<6.1`, and `@astrojs/check` requires `^5 || ^6`. Do not bump it to TS 7.
 - ESLint 10 uses flat config. Tailwind v4 runs through `@tailwindcss/vite`, with
@@ -211,7 +207,6 @@ the body with `# Title`.
 ## Testing & QA
 
 There is **no test framework**: no unit tests, no e2e tests, and no coverage.
-Some `coverage` entries remain in the ignore files, but nothing uses them.
 Verify changes in this order:
 
 1. `pnpm lint`: must report zero warnings, including the a11y rules for `.astro`
