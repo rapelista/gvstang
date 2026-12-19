@@ -34,8 +34,8 @@ kebanyakan orang biasanya begini:
 
 Realitanya jauh lebih membosankan, dan justru itu masalahnya:
 
-> ✅ **Realita** — Prosesnya jauh lebih gradual dan subtle. Bukan PHK massal, tapi
-> perubahan cara kerja.
+> ✅ **Realita** — Prosesnya jauh lebih gradual dan subtle. Bukan PHK massal,
+> tapi perubahan cara kerja.
 
 Tidak ada momen dramatis. Tidak ada pengumuman. Perubahannya terjadi pelan-pelan
 sampai suatu hari kamu sadar bahwa standar "normal" di tempat kerja sudah
@@ -64,33 +64,34 @@ Ini poin yang paling sering luput. **Yang berubah bukan jumlah orang yang
 dipecat, tapi jumlah orang yang di-_hire_.** Tidak ada yang kehilangan pekerjaan
 secara terlihat, tapi pintu masuknya menyempit.
 
-Karena tidak ada korban yang kelihatan, tidak ada yang membunyikan alarm. Padahal
-pergeserannya nyata.
+Karena tidak ada korban yang kelihatan, tidak ada yang membunyikan alarm.
+Padahal pergeserannya nyata.
 
 ## Hitung Angkanya
 
 Bagian ini yang bikin logikanya sulit dibantah. Coba bandingkan dua kolom biaya
 ini dari sudut pandang orang yang memegang anggaran:
 
-| Langganan AI tier atas         | 1 staff karyawan                      |
-| ------------------------------ | ------------------------------------- |
-| ~$200/bulan (≈ Rp 3,3 juta)    | Rp 5–10 juta/bulan gaji pokok         |
-| Tanpa BPJS, THR, tunjangan     | + BPJS, THR, laptop, tools            |
-| Tanpa onboarding               | + biaya rekrutmen & onboarding        |
-| Tanpa learning curve           | + learning curve beberapa bulan       |
-| Bisa berhenti kapan saja       | Komitmen jangka panjang               |
+| Langganan AI tier atas      | 1 staff karyawan                |
+| --------------------------- | ------------------------------- |
+| ~$200/bulan (≈ Rp 3,3 juta) | Rp 5–10 juta/bulan gaji pokok   |
+| Tanpa BPJS, THR, tunjangan  | + BPJS, THR, laptop, tools      |
+| Tanpa onboarding            | + biaya rekrutmen & onboarding  |
+| Tanpa learning curve        | + learning curve beberapa bulan |
+| Bisa berhenti kapan saja    | Komitmen jangka panjang         |
 
-Dan dalam banyak kasus, satu langganan seperti itu di tangan orang yang tahu cara
-memakainya bisa menghasilkan output setara beberapa orang untuk jenis pekerjaan
-tertentu.
+Dan dalam banyak kasus, satu langganan seperti itu di tangan orang yang tahu
+cara memakainya bisa menghasilkan output setara beberapa orang untuk jenis
+pekerjaan tertentu.
 
-Saya tidak menulis ini untuk merayakannya. Saya menulisnya karena ini perhitungan
-yang sedang dilakukan banyak orang di posisi pengambil keputusan, entah kita suka
-atau tidak. Lebih baik kita tahu perhitungannya daripada kaget belakangan.
+Saya tidak menulis ini untuk merayakannya. Saya menulisnya karena ini
+perhitungan yang sedang dilakukan banyak orang di posisi pengambil keputusan,
+entah kita suka atau tidak. Lebih baik kita tahu perhitungannya daripada kaget
+belakangan.
 
-Satu catatan penting: angka ini hanya masuk akal untuk pekerjaan yang memang bisa
-di-_leverage_ AI. Bukan semua pekerjaan. Tapi daftarnya bertambah panjang lebih
-cepat dari yang kebanyakan orang kira.
+Satu catatan penting: angka ini hanya masuk akal untuk pekerjaan yang memang
+bisa di-_leverage_ AI. Bukan semua pekerjaan. Tapi daftarnya bertambah panjang
+lebih cepat dari yang kebanyakan orang kira.
 
 ## Yang Digantikan: Capacity Gap
 
@@ -136,17 +137,18 @@ Resume Hiring (AI-native)
    (ulangi)
 ```
 
-Hasil akhirnya: ketika hiring dibuka lagi, semua orang baru langsung _onboard_ ke
-workflow yang sudah AI-native sejak hari pertama. Tim yang terbentuk lebih
+Hasil akhirnya: ketika hiring dibuka lagi, semua orang baru langsung _onboard_
+ke workflow yang sudah AI-native sejak hari pertama. Tim yang terbentuk lebih
 _lean_, lebih efisien, dan output-nya lebih tinggi dari sebelumnya.
 
-Yang perlu digarisbawahi: siklus ini tidak kembali ke titik awal. Setelah putaran
-pertama, standar "produktif" sudah naik permanen. Orang yang masuk setelahnya
-tidak pernah tahu ada standar yang lebih rendah sebelumnya.
+Yang perlu digarisbawahi: siklus ini tidak kembali ke titik awal. Setelah
+putaran pertama, standar "produktif" sudah naik permanen. Orang yang masuk
+setelahnya tidak pernah tahu ada standar yang lebih rendah sebelumnya.
 
 ## Catatan Penting
 
-Ini bagian yang paling tidak nyaman untuk ditulis, tapi paling perlu disampaikan.
+Ini bagian yang paling tidak nyaman untuk ditulis, tapi paling perlu
+disampaikan.
 
 Ketika organisasi tempat kamu bekerja sudah bergerak ke arah AI-first, dan kamu
 memilih untuk tidak mau belajar atau beradaptasi — itu bukan posisi yang aman.
@@ -156,8 +158,8 @@ Dan alasannya bukan yang biasa ditakutkan orang:
 > **Bukan digantikan AI. Tapi digantikan orang lain yang bisa kerja dengan AI.**
 
 AI tidak melamar posisi kamu. Manusia lain yang melamar — dan dia datang dengan
-_leverage_ yang tidak kamu punya. Kompetisinya tetap antar manusia, cuma
-alat yang dibawanya berbeda.
+_leverage_ yang tidak kamu punya. Kompetisinya tetap antar manusia, cuma alat
+yang dibawanya berbeda.
 
 ## Kesimpulannya
 
@@ -171,10 +173,10 @@ Empat hal yang saya harap tersisa setelah kamu selesai baca:
    sebaliknya.
 4. Adaptasi sekarang, sebelum gap-nya terlalu lebar untuk dikejar.
 
-Poin ketiga sengaja saya taruh di situ, karena tulisan ini gampang dibaca sebagai
-tulisan pesimistis. Padahal maksudnya kebalikannya: kalau perbedaannya ada di
-cara kerja dan bukan di bakat, artinya ini sesuatu yang bisa kamu pelajari mulai
-minggu ini juga.
+Poin ketiga sengaja saya taruh di situ, karena tulisan ini gampang dibaca
+sebagai tulisan pesimistis. Padahal maksudnya kebalikannya: kalau perbedaannya
+ada di cara kerja dan bukan di bakat, artinya ini sesuatu yang bisa kamu
+pelajari mulai minggu ini juga.
 
 Tidak perlu menunggu izin, tidak perlu menunggu kebijakan resmi. Ambil satu
 pekerjaan rutin yang paling kamu benci minggu ini, dan cari tahu bagaimana
