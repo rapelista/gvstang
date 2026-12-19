@@ -219,7 +219,8 @@ the body with `# Title`.
 - Never reintroduce Next/React dependencies or files (`next-env.d.ts`,
   `.next/`). tsconfig `include: ["**/*"]` would pick them up.
 - `.omp/agents/` holds project subagent definitions (`ui-ux-designer`,
-  `website-builder`). ESLint ignores `.omp/`, but Prettier does not.
+  `website-builder`, `seo-optimizer`). ESLint ignores `.omp/`, but Prettier does
+  not.
 
 ## Testing & QA
 
