@@ -77,6 +77,14 @@ pnpm lint             # eslint . --max-warnings 0
 pnpm format           # prettier --write .  (WRITES; use `pnpm exec prettier --check <files>` to verify)
 ```
 
+Environment variables are declared in `astro.config.mjs` (`env.schema`) and read
+through `astro:env`. They are inlined at build time, so a change needs a
+redeploy. Locally they come from `.env` (gitignored); in production, from Vercel
+project settings.
+
+- `GOOGLE_SITE_VERIFICATION` (optional): the Search Console HTML-tag token.
+  `BaseHead` emits `<meta name="google-site-verification">` only when it is set.
+
 ## Code Conventions & Common Patterns
 
 **Formatting** (`.prettierrc`): single quotes, semicolons, trailing commas,

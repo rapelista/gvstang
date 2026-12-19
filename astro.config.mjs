@@ -3,7 +3,7 @@ import { URL } from 'node:url';
 
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
-import { defineConfig, fontProviders } from 'astro/config';
+import { defineConfig, envField, fontProviders } from 'astro/config';
 
 // Official IBM Plex Mono split WOFF2 files (@ibm/plex-mono 2.5.0, OFL-1.1), with
 // IBM's own unicode ranges. Google's `latin` subset lacks the ← → ↗ arrows the
@@ -134,6 +134,17 @@ function lastmodFor(pathname) {
 
 export default defineConfig({
   site: 'https://akmal.is-a.dev',
+  env: {
+    schema: {
+      // Search Console HTML-tag token; read at build time, so a change needs a
+      // redeploy. Unset → no verification tag.
+      GOOGLE_SITE_VERIFICATION: envField.string({
+        context: 'server',
+        access: 'public',
+        optional: true,
+      }),
+    },
+  },
   trailingSlash: 'never',
   build: { format: 'file' },
   integrations: [

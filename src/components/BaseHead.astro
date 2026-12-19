@@ -1,5 +1,6 @@
 ---
 import { Font } from 'astro:assets';
+import { GOOGLE_SITE_VERIFICATION } from 'astro:env/server';
 
 import { SITE } from '~/configs/site';
 import { toJsonLd, type JsonLd } from '~/lib/schema';
@@ -50,6 +51,9 @@ const keywords = (tags ?? SITE.keywords).join(', ');
 <meta name="description" content={description} />
 <meta name="keywords" content={keywords} />
 <meta name="author" content={SITE.author} />
+{GOOGLE_SITE_VERIFICATION && (
+  <meta name="google-site-verification" content={GOOGLE_SITE_VERIFICATION} />
+)}
 {noindex ? (
   <meta name="robots" content="noindex" />
 ) : (
