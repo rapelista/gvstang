@@ -33,11 +33,12 @@ src/content/blog/*.md
   sitemap omits tag archives and takes `lastmod` from post `updated` (else
   `published`) dates, which `astro.config.mjs` reads straight from the Markdown
   frontmatter.
-- `pages/og/[slug].png.ts` renders each post's 1200×630 social card at build
-  time (`src/lib/og.ts`: satori → `@resvg/resvg-js`, Bricolage Grotesque from
-  `@fontsource/bricolage-grotesque` plus local Plex Mono). Its colours are hex
-  copies of the `globals.css` tokens; keep them in sync. Other pages use
-  `public/og.png`.
+- Social cards (1200×630) are rendered at build time by `src/lib/og.ts` (satori
+  → `@resvg/resvg-js`, Bricolage Grotesque from
+  `@fontsource/bricolage-grotesque` plus local Plex Mono):
+  `pages/og/[slug].png.ts` per post, and `pages/og.png.ts` for every other page
+  (`SITE.image`, from `SITE.tagline`). Its colours are hex copies of the
+  `globals.css` tokens; keep them in sync. There is no `public/og.png`.
 - SEO: pages pass `description`, `lang`, `noindex`, and `schema` (JSON-LD nodes
   from `src/lib/schema.ts`) to `BaseLayout`, which hands them to `BaseHead`. Tag
   pages with fewer than 2 posts are `noindex`. A `noindex` page has no
@@ -62,7 +63,7 @@ src/content/blog/*.md
 | `src/configs/site.ts`             | `SITE` constant: name, url, description, author, keywords, social links                                         |
 | `src/styles/globals.css`          | The only CSS entry: Tailwind v4 import, tokens, prose and code-block styling                                    |
 | `src/assets/fonts/ibm-plex-mono/` | Local Plex Mono WOFF2 subsets (Latin1 + Pi)                                                                     |
-| `public/`                         | `og.png`, favicons (`favicon.svg` source, PNG/ICO renders), `manifest.webmanifest`, `robots.txt`                |
+| `public/`                         | Favicons (`favicon.svg` source, PNG/ICO renders), `manifest.webmanifest`, `robots.txt`                          |
 
 ## Development Commands
 

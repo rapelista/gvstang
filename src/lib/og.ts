@@ -49,8 +49,16 @@ const meta: Style = {
   textTransform: 'uppercase',
 };
 
-function kicker(tags: string[]): Node {
-  const items = [SITE.name, ...tags.slice(0, 3)];
+interface Card {
+  /** Shown after the site name, in the accent colour; at most 3 fit. */
+  kicker: string[];
+  title: string;
+  /** Footer text before the host, e.g. the post date. */
+  detail: string;
+}
+
+function kickerRow(labels: string[]): Node {
+  const items = [SITE.name, ...labels.slice(0, 3)];
 
   return h(
     'div',
@@ -62,10 +70,7 @@ function kicker(tags: string[]): Node {
   );
 }
 
-function card(post: Post): Node {
-  const { title, published, updated, keywords } = post.data;
-  const date = formatDate(updated ?? published);
-
+function card({ kicker, title, detail }: Card): Node {
   return h(
     'div',
     {
@@ -79,7 +84,7 @@ function card(post: Post): Node {
       backgroundColor: COLOR.background,
       color: COLOR.foreground,
     },
-    kicker(keywords),
+    kickerRow(kicker),
     h(
       'div',
       {
@@ -109,7 +114,7 @@ function card(post: Post): Node {
       h(
         'div',
         { display: 'flex', gap: 16 },
-        h('span', {}, date),
+        h('span', {}, detail),
         h('span', { color: COLOR.border }, '/'),
         h('span', {}, new URL(SITE.url).host),
       ),
@@ -117,11 +122,9 @@ function card(post: Post): Node {
   );
 }
 
-/** 1200×630 PNG social card for a post, matching `SITE.image` dimensions. */
-export async function renderOgImage(
-  post: Post,
-): Promise<Uint8Array<ArrayBuffer>> {
-  const svg = await satori(card(post), {
+/** 1200×630 PNG, matching `SITE.image` dimensions. */
+async function render(content: Card): Promise<Uint8Array<ArrayBuffer>> {
+  const svg = await satori(card(content), {
     width: SITE.image.width,
     height: SITE.image.height,
     fonts: await fontsPromise,
@@ -130,4 +133,26 @@ export async function renderOgImage(
 
   // A Node Buffer is backed by a plain ArrayBuffer; view it without copying.
   return new Uint8Array(png.buffer as ArrayBuffer, png.byteOffset, png.length);
+}
+
+/** Social card for a post: its tags, title and last-revised date. */
+export function renderPostOgImage(
+  post: Post,
+): Promise<Uint8Array<ArrayBuffer>> {
+  const { title, published, updated, keywords } = post.data;
+
+  return render({
+    kicker: keywords,
+    title,
+    detail: formatDate(updated ?? published),
+  });
+}
+
+/** Default social card (`SITE.image`) for every page that is not a post. */
+export function renderSiteOgImage(): Promise<Uint8Array<ArrayBuffer>> {
+  return render({
+    kicker: ['Software engineering'],
+    title: SITE.tagline,
+    detail: SITE.jobTitle,
+  });
 }

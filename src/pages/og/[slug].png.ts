@@ -1,6 +1,6 @@
 import type { APIRoute, GetStaticPaths } from 'astro';
 
-import { renderOgImage } from '~/lib/og';
+import { renderPostOgImage } from '~/lib/og';
 import { getPosts, type Post } from '~/lib/posts';
 
 export const getStaticPaths = (async () => {
@@ -10,6 +10,6 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths;
 
 export const GET: APIRoute<{ post: Post }> = async ({ props }) =>
-  new Response(await renderOgImage(props.post), {
+  new Response(await renderPostOgImage(props.post), {
     headers: { 'Content-Type': 'image/png' },
   });
