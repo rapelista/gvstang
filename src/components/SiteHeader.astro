@@ -1,0 +1,62 @@
+---
+import SocialLinks from '~/components/SocialLinks.astro';
+import { WORDS } from '~/lib/constants';
+import { labelChip, labelLink } from '~/lib/ui';
+import { pagePath } from '~/lib/url';
+
+const pathname = pagePath(Astro.url);
+const isBlog = pathname === '/blog' || pathname.startsWith('/blog/');
+---
+
+<header class="border-b-2 border-foreground">
+  <div class="mx-auto flex h-14 w-full max-w-shell items-center justify-between gap-4 px-5 md:h-16 md:px-8 lg:px-10">
+    <div class="flex items-center gap-3">
+      <a
+        href="/"
+        aria-current={pathname === '/' ? 'page' : undefined}
+        class="inline-flex h-11 items-center font-display text-2xl font-extrabold tracking-[-0.03em] text-foreground hover:text-primary"
+      >
+        Gvstang
+      </a>
+      <button
+        type="button"
+        data-keyword
+        class="inline-flex h-7 cursor-pointer items-center border-2 border-primary px-2 font-mono text-xs font-medium italic text-primary hover:bg-primary hover:text-primary-foreground motion-safe:active:translate-x-px motion-safe:active:translate-y-px"
+      >
+        <span data-keyword-text>await</span>
+        <span class="sr-only">: shuffle keyword</span>
+      </button>
+      <script is:inline define:vars={{ words: WORDS }}>
+        const KEY = 'gv:keyword';
+        const button = document.querySelector('[data-keyword]');
+        const text = button.querySelector('[data-keyword-text]');
+        const stored = sessionStorage.getItem(KEY);
+
+        if (stored && words.includes(stored)) text.textContent = stored;
+
+        button.addEventListener('click', () => {
+          const options = words.filter((word) => word !== text.textContent);
+          const next = options[Math.floor(Math.random() * options.length)];
+
+          text.textContent = next;
+          sessionStorage.setItem(KEY, next);
+        });
+      </script>
+    </div>
+    <nav aria-label="Primary">
+      <ul role="list" class="-mr-2 flex items-center gap-1 md:gap-2">
+        <li>
+          <a
+            href="/blog"
+            class={labelLink}
+            data-active={isBlog ? 'true' : 'false'}
+            aria-current={pathname === '/blog' ? 'page' : undefined}
+          >
+            <span class={labelChip}>Blog</span>
+          </a>
+        </li>
+        <SocialLinks itemClass="hidden md:block" />
+      </ul>
+    </nav>
+  </div>
+</header>

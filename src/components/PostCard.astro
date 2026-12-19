@@ -1,0 +1,95 @@
+---
+import { formatDate, isoDate } from '~/lib/date';
+import { getPostTags, getReadingMinutes, type Post } from '~/lib/posts';
+import { sep } from '~/lib/ui';
+
+interface Props {
+  post: Post;
+  variant: 'lead' | 'default';
+  headingLevel: 2 | 3;
+}
+
+const { post, variant, headingLevel } = Astro.props;
+const { title, description, published, lang } = post.data;
+const Heading = headingLevel === 2 ? 'h2' : 'h3';
+const isLead = variant === 'lead';
+const tags = getPostTags(post);
+---
+
+<article class="group @container relative flex h-full flex-col border-2 border-foreground bg-background transition-[translate,box-shadow] duration-100 ease-linear hover:shadow-hard motion-safe:hover:-translate-x-1 motion-safe:hover:-translate-y-1 active:shadow-none motion-safe:active:translate-x-0 motion-safe:active:translate-y-0 motion-reduce:transition-none has-[a:focus-visible]:outline-2 has-[a:focus-visible]:outline-offset-4 has-[a:focus-visible]:outline-ring">
+  <div
+    class={
+      isLead
+        ? 'grid flex-1 grid-cols-1 content-start gap-y-4 p-5 md:p-8 @3xl:grid-cols-12 @3xl:gap-x-8'
+        : 'flex flex-1 flex-col gap-y-3 p-5 md:p-6 md:@2xl:p-8 lg:pt-8'
+    }
+  >
+    <div class={isLead ? '@3xl:col-span-7' : 'contents'}>
+      <p class="flex flex-wrap gap-x-2 gap-y-1 font-mono text-meta uppercase text-primary">
+        {tags.map((tag, i) => (
+          <>
+            {i > 0 && (
+              <span aria-hidden="true" class={sep}>
+                /
+              </span>
+            )}
+            <span>{tag.label}</span>
+          </>
+        ))}
+      </p>
+      <Heading
+        lang={lang}
+        class={
+          isLead
+            ? 'mt-3 font-display text-title text-foreground'
+            : 'font-display text-h3 text-foreground'
+        }
+      >
+        <a
+          href={`/blog/${post.id}`}
+          class="decoration-primary decoration-2 underline-offset-[6px] outline-none after:absolute after:-inset-0.5 group-hover:underline motion-safe:group-hover:after:-right-1.5 motion-safe:group-hover:after:-bottom-1.5"
+        >
+          {title.replaceAll(' — ', '\u00A0— ')}
+        </a>
+      </Heading>
+    </div>
+    <p
+      lang={lang}
+      class={
+        isLead
+          ? 'line-clamp-3 text-body text-muted-foreground @3xl:col-span-5 @3xl:self-start @3xl:pt-7'
+          : 'line-clamp-3 text-small text-muted-foreground'
+      }
+    >
+      {description}
+    </p>
+  </div>
+  <div
+    class:list={[
+      'flex items-center justify-between gap-4 border-t border-border px-5 py-3 font-mono text-meta uppercase text-muted-foreground',
+      isLead ? 'md:px-8' : 'md:px-6 md:@2xl:px-8',
+    ]}
+  >
+    <p class="flex flex-wrap gap-x-2">
+      <time datetime={isoDate(published)}>{formatDate(published)}</time>
+      <span aria-hidden="true" class={sep}>
+        /
+      </span>
+      <span>
+        {getReadingMinutes(post)} min<span class="sr-only"> read</span>
+      </span>
+      <span aria-hidden="true" class={sep}>
+        /
+      </span>
+      <abbr
+        title={lang === 'id' ? 'Indonesian' : 'English'}
+        class="no-underline"
+      >
+        {lang === 'id' ? 'ID' : 'EN'}
+      </abbr>
+    </p>
+    <span aria-hidden="true" class="text-foreground group-hover:text-primary">
+      →
+    </span>
+  </div>
+</article>

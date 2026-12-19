@@ -1,13 +1,8 @@
-import type { Metadata } from 'next';
-
-export const metadata: Metadata = {
-  title: {
-    template: '%s — Gvstang',
-    default: 'Gvstang',
-  },
-
-  description: 'A technical blog about Frontend, Typescript, and React.',
-
+export const SITE = {
+  name: 'Gvstang',
+  url: 'https://akmal.is-a.dev',
+  description: 'A technical blog about frontend, TypeScript, and React.',
+  author: 'Farih Akmal Haqiqi',
   keywords: [
     'gvstang',
     'blog',
@@ -20,26 +15,8 @@ export const metadata: Metadata = {
     'software engineering',
     'coding',
   ],
-
-  authors: [
-    {
-      name: 'Farih Akmal Haqiqi',
-      url: 'https://www.gvstang.com',
-    },
-  ],
-
-  metadataBase:
-    process.env.NODE_ENV === 'production'
-      ? new URL('https://www.gvstang.com')
-      : undefined,
-
-  twitter: {
-    card: 'summary_large_image',
+  links: {
+    github: 'https://github.com/rapelista',
+    linkedin: 'https://www.linkedin.com/in/farihakmal',
   },
-
-  openGraph: {
-    siteName: 'Gvstang',
-    type: 'website',
-    url: 'https://www.gvstang.com',
-  },
-};
+} as const;

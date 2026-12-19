@@ -1,5 +1,6 @@
 # Ignore artifacts:
-build
+dist
+.astro
 coverage
 
 public
@@ -16,6 +17,3 @@ pnpm-lock.yaml
 
 # Ignore logs:
 *.log
-
-# Ignore migration files:
-src/db/migrations

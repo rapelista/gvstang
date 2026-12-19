@@ -1,0 +1,28 @@
+---
+import HomeHero from '~/components/HomeHero.astro';
+import PostGrid from '~/components/PostGrid.astro';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getPosts } from '~/lib/posts';
+import { labelChip, labelLink } from '~/lib/ui';
+
+const latest = (await getPosts()).slice(0, 3);
+---
+
+<BaseLayout>
+  <HomeHero />
+  <section aria-labelledby="latest-title" class="pt-4">
+    <div class="flex h-11 items-center justify-between">
+      <h2 id="latest-title" class="font-mono text-meta uppercase text-primary">
+        Latest
+      </h2>
+      <a href="/blog" class:list={[labelLink, '-mr-2']}>
+        <span class={labelChip}>
+          All posts <span aria-hidden="true">→</span>
+        </span>
+      </a>
+    </div>
+    <div class="mt-4">
+      <PostGrid posts={latest} headingLevel={3} emptyText="No posts yet." />
+    </div>
+  </section>
+</BaseLayout>

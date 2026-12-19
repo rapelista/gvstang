@@ -1,0 +1,17 @@
+---
+import PageHeader from '~/components/PageHeader.astro';
+import PostGrid from '~/components/PostGrid.astro';
+import TagFilter from '~/components/TagFilter.astro';
+import BaseLayout from '~/layouts/BaseLayout.astro';
+import { getAllTags, getPosts } from '~/lib/posts';
+
+const posts = await getPosts();
+const n = posts.length;
+const countLabel = `${n} ${n === 1 ? 'post' : 'posts'}`;
+---
+
+<BaseLayout title="Blog">
+  <PageHeader kicker={['Archive', countLabel]} title="Blog" />
+  <TagFilter tags={await getAllTags()} />
+  <PostGrid posts={posts} headingLevel={2} emptyText="No posts yet." />
+</BaseLayout>

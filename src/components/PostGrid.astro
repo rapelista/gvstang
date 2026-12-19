@@ -1,0 +1,50 @@
+---
+import PostCard from '~/components/PostCard.astro';
+import type { Post } from '~/lib/posts';
+
+interface Props {
+  posts: Post[];
+  headingLevel: 2 | 3;
+  emptyText: string;
+}
+
+const { posts, headingLevel, emptyText } = Astro.props;
+
+/** Literal class strings (Appendix A §5.5) so Tailwind can detect them. */
+function itemClass(count: number, i: number): string | undefined {
+  const isLead = i === 0;
+
+  if (count === 1) return 'md:col-span-2 lg:col-span-12';
+  if (count === 2)
+    return isLead
+      ? 'md:col-span-2 lg:col-span-7'
+      : 'md:col-span-2 lg:col-span-5';
+  if (count === 3)
+    return isLead
+      ? 'md:col-span-2 lg:col-span-7 lg:row-span-2'
+      : 'lg:col-span-5';
+
+  return isLead ? 'md:col-span-2 lg:col-span-12' : 'lg:col-span-6';
+}
+---
+
+{posts.length === 0 ? (
+  <p class="border-2 border-border-strong p-5 font-mono text-meta uppercase text-muted-foreground md:p-8">
+    {emptyText}
+  </p>
+) : (
+  <ul
+    role="list"
+    class="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12 lg:gap-8"
+  >
+    {posts.map((post, i) => (
+      <li class={itemClass(posts.length, i)}>
+        <PostCard
+          post={post}
+          variant={i === 0 ? 'lead' : 'default'}
+          headingLevel={headingLevel}
+        />
+      </li>
+    ))}
+  </ul>
+)}

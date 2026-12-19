@@ -1,0 +1,36 @@
+---
+import type { Tag } from '~/lib/posts';
+import { tagLink } from '~/lib/ui';
+
+interface Props {
+  tags: Tag[];
+  current?: string;
+}
+
+const { tags, current } = Astro.props;
+---
+
+<nav aria-label="Filter posts by tag" class="py-6">
+  <ul role="list" class="flex flex-wrap gap-2">
+    <li>
+      <a
+        href="/blog"
+        aria-current={!current ? 'page' : undefined}
+        class={tagLink}
+      >
+        All
+      </a>
+    </li>
+    {tags.map((tag) => (
+      <li>
+        <a
+          href={`/blog/tags/${tag.slug}`}
+          aria-current={current === tag.slug ? 'page' : undefined}
+          class={tagLink}
+        >
+          {tag.label}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

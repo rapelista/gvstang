@@ -1,0 +1,173 @@
+---
+import type { TocItem } from '~/lib/toc';
+import { tocLink } from '~/lib/ui';
+
+interface Props {
+  items: TocItem[];
+  lang: 'en' | 'id';
+  /** Internal: render only the shared list (used by both navs below). */
+  listOnly?: boolean;
+}
+
+const { items, lang, listOnly = false } = Astro.props;
+---
+
+{items.length > 0 &&
+  (listOnly ? (
+    <ol role="list" lang={lang} class="border-l border-border">
+      {items.map((h2) => (
+        <li>
+          <a data-toc-link href={`#${h2.id}`} class={`${tocLink} pl-4`}>
+            {h2.text}
+          </a>
+          {h2.children.length > 0 && (
+            <ol role="list">
+              {h2.children.map((h3) => (
+                <li>
+                  <a data-toc-link href={`#${h3.id}`} class={`${tocLink} pl-8`}>
+                    {h3.text}
+                  </a>
+                </li>
+              ))}
+            </ol>
+          )}
+        </li>
+      ))}
+    </ol>
+  ) : (
+    <>
+      <nav aria-label="Table of contents" class="max-w-measure lg:hidden">
+        <details class="group border-2 border-foreground">
+          <summary class="flex h-12 cursor-pointer list-none items-center justify-between px-4 font-mono text-meta uppercase text-foreground hover:bg-primary hover:text-primary-foreground [&::-webkit-details-marker]:hidden">
+            <span>Contents</span>
+            <span aria-hidden="true" class="group-open:hidden">
+              +
+            </span>
+            <span aria-hidden="true" class="hidden group-open:inline">
+              −
+            </span>
+          </summary>
+          <div class="border-t-2 border-foreground p-4">
+            <Astro.self items={items} lang={lang} listOnly />
+          </div>
+        </details>
+      </nav>
+      <nav
+        aria-labelledby="toc-title"
+        data-toc-scroll
+        class="hidden lg:sticky lg:top-8 lg:block lg:max-h-[calc(100svh-4rem)] lg:overflow-y-auto"
+      >
+        <h2
+          id="toc-title"
+          class="font-mono text-meta uppercase text-muted-foreground"
+        >
+          Contents
+        </h2>
+        <div class="mt-3">
+          <Astro.self items={items} lang={lang} listOnly />
+        </div>
+      </nav>
+    </>
+  ))}
+
+<script>
+  const links = [
+    ...document.querySelectorAll<HTMLAnchorElement>('[data-toc-link]'),
+  ];
+  const headings = [
+    ...new Set(links.map((link) => link.getAttribute('href')?.slice(1))),
+  ]
+    .map((id) => (id ? document.getElementById(id) : null))
+    .filter((el): el is HTMLElement => el !== null)
+    .sort((a, b) =>
+      a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1,
+    );
+
+  if (headings.length > 0) {
+    // Active zone: top 34% of the viewport (rootMargin below must match).
+    const ZONE = 0.34;
+    const visible = new Set<string>();
+    let activeId: string | undefined;
+
+    // Keep the active link inside its own scroll box; never scrolls the page.
+    const revealInList = (link: HTMLAnchorElement) => {
+      const box = link.closest<HTMLElement>('[data-toc-scroll]');
+
+      if (!box || box.scrollHeight <= box.clientHeight) return;
+
+      const boxRect = box.getBoundingClientRect();
+      const linkRect = link.getBoundingClientRect();
+
+      if (linkRect.top >= boxRect.top && linkRect.bottom <= boxRect.bottom) {
+        return;
+      }
+
+      box.scrollTop +=
+        linkRect.top - boxRect.top - (box.clientHeight - linkRect.height) / 2;
+    };
+
+    const setActive = (id: string | undefined) => {
+      if (id === activeId) return;
+      activeId = id;
+
+      for (const link of links) {
+        if (id !== undefined && link.getAttribute('href') === `#${id}`) {
+          link.setAttribute('aria-current', 'location');
+          revealInList(link);
+        } else {
+          link.removeAttribute('aria-current');
+        }
+      }
+    };
+
+    // No heading in the top zone: the last one scrolled past it wins. Covers
+    // jumps that skip the zone without firing an observer callback.
+    const syncFromGeometry = () => {
+      if (visible.size > 0) return;
+
+      const line = innerHeight * ZONE;
+      let id: string | undefined;
+
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top >= line) break;
+        id = heading.id;
+      }
+
+      setActive(id);
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) visible.add(entry.target.id);
+          else visible.delete(entry.target.id);
+        }
+
+        if (visible.size > 0) {
+          setActive(headings.find((h) => visible.has(h.id))?.id);
+        } else {
+          syncFromGeometry();
+        }
+      },
+      { rootMargin: '0px 0px -66% 0px', threshold: 0 },
+    );
+
+    for (const heading of headings) observer.observe(heading);
+
+    let frame = 0;
+
+    addEventListener(
+      'scroll',
+      () => {
+        if (frame !== 0) return;
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          syncFromGeometry();
+        });
+      },
+      { passive: true },
+    );
+
+    syncFromGeometry();
+  }
+</script>
