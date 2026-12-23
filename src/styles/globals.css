@@ -193,6 +193,8 @@
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
     scrollbar-color: var(--color-edge) var(--color-surround);
+    /* Pages with and without a scrollbar keep the same width. */
+    scrollbar-gutter: stable;
     /* In-page targets clear the floating nav bar. */
     scroll-padding-top: calc(var(--inset) + var(--pad) + var(--bar) + 24px);
   }

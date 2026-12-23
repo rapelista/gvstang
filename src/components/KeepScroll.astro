@@ -1,0 +1,42 @@
+{/* Keeps the scroll position when the tag filter opens another archive page.
+    Goes in BaseLayout's `end` slot and runs inline: the page must be complete
+    to scroll, and must scroll before it is first painted. The page's
+    `rel="expect"` link holds that paint until the marker after the script is parsed. */}
+<script is:inline>
+  {
+    const KEY = 'gv:archive-scroll';
+    const header = document.querySelector('[data-site-header]');
+    const filter = document.querySelector('[data-tag-filter]');
+
+    filter.addEventListener('click', (event) => {
+      // Modified clicks open another tab; this page stays where it is.
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+        return;
+      }
+
+      if (!event.target.closest('a')) return;
+
+      sessionStorage.setItem(
+        KEY,
+        JSON.stringify({
+          y: scrollY,
+          tucked: header.hasAttribute('data-tucked'),
+        }),
+      );
+    });
+
+    const saved = sessionStorage.getItem(KEY);
+
+    if (saved) {
+      const { y, tucked } = JSON.parse(saved);
+
+      sessionStorage.removeItem(KEY);
+      header.toggleAttribute('data-tucked', tucked);
+      scrollTo({ top: y, behavior: 'instant' });
+
+      // A shorter list may land near the top, where the bar always shows.
+      if (scrollY <= 120) header.removeAttribute('data-tucked');
+    }
+  }
+</script>
+<span id="scroll-kept" hidden></span>

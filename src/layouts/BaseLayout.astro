@@ -13,6 +13,7 @@ export type Props = BaseHeadProps;
 <html lang="en">
   <head>
     <BaseHead {...Astro.props} />
+    <slot name="head" />
   </head>
   <body>
     <a
@@ -26,5 +27,6 @@ export type Props = BaseHeadProps;
       <slot />
     </main>
     <SiteFooter />
+    <slot name="end" />
   </body>
 </html>

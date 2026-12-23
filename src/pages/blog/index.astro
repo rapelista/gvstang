@@ -3,6 +3,7 @@ import Bracketed from '~/components/Bracketed.astro';
 import Frame from '~/components/Frame.astro';
 import FrameLinks from '~/components/FrameLinks.astro';
 import Headline from '~/components/Headline.astro';
+import KeepScroll from '~/components/KeepScroll.astro';
 import PostList from '~/components/PostList.astro';
 import TagFilter from '~/components/TagFilter.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
@@ -23,6 +24,7 @@ const posts = await getPosts();
     ]),
   ]}
 >
+  <link slot="head" rel="expect" href="#scroll-kept" blocking="render" />
   <Frame variant="half" magnification={200}>
     <p class="mb-[clamp(14px,0.03*var(--frame-h),32px)] text-lede uppercase">
       <Bracketed>Archive</Bracketed>
@@ -34,4 +36,5 @@ const posts = await getPosts();
     <TagFilter tags={await getAllTags()} count={posts.length} />
     <PostList posts={posts} headingLevel={2} />
   </div>
+  <KeepScroll slot="end" />
 </BaseLayout>

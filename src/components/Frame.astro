@@ -43,7 +43,14 @@ const mark =
     isPost && 'min-h-[clamp(460px,66svh,760px)]',
   ]}
 >
-  <div class="absolute inset-0 motion-safe:animate-settle">
+  {/* Archives share one photo, so it must not replay its entrance on every
+      tag change. */}
+  <div
+    class:list={[
+      'absolute inset-0',
+      variant !== 'half' && 'motion-safe:animate-settle',
+    ]}
+  >
     {/* The photos are enlarged 1024px scans, so `sizes` ignores the cover
         crop: a wider file would add bytes, not detail. */}
     <Image

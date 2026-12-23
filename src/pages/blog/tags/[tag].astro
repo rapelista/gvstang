@@ -4,6 +4,7 @@ import type { GetStaticPaths } from 'astro';
 import Bracketed from '~/components/Bracketed.astro';
 import Frame from '~/components/Frame.astro';
 import FrameLinks from '~/components/FrameLinks.astro';
+import KeepScroll from '~/components/KeepScroll.astro';
 import PostHeadline from '~/components/PostHeadline.astro';
 import PostList from '~/components/PostList.astro';
 import TagFilter from '~/components/TagFilter.astro';
@@ -46,6 +47,7 @@ const titles = posts.map((post) => post.data.title).join('; ');
     ]),
   ]}
 >
+  <link slot="head" rel="expect" href="#scroll-kept" blocking="render" />
   <Frame variant="half" magnification={200}>
     <p class="mb-[clamp(14px,0.03*var(--frame-h),32px)] text-lede uppercase">
       <Bracketed>Tag</Bracketed>
@@ -57,4 +59,5 @@ const titles = posts.map((post) => post.data.title).join('; ');
     <TagFilter tags={await getAllTags()} current={tag.slug} count={n} />
     <PostList posts={posts} headingLevel={2} />
   </div>
+  <KeepScroll slot="end" />
 </BaseLayout>

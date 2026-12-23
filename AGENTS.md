@@ -45,13 +45,16 @@ src/content/blog/*.md
   from `src/lib/schema.ts`) to `BaseLayout`, which hands them to `BaseHead`. Tag
   pages with fewer than 2 posts are `noindex`. A `noindex` page has no
   canonical.
-- Client JS is limited to these bundled component `<script>`s, all plain DOM
-  code and none needed to read the content:
+- Client JS is limited to these component `<script>`s, all plain DOM code and
+  none needed to read the content:
   - `SiteHeader.astro`: menu, and tucking the bar away while scrolling down.
   - `Toc.astro`: scroll-spy that sets `aria-current="location"`.
   - `Keyword.astro`: keyword shuffle stored in `sessionStorage['gv:keyword']`.
   - `Frame.astro`: mouse crosshair and coordinates.
   - `FrameLinks.astro`: the Malang clock.
+  - `KeepScroll.astro`: keeps the scroll position between archive pages when the
+    tag changes. It runs inline before the first paint, which the archive pages'
+    `<link rel="expect">` holds back for it.
 
   Do not add more client JS without being asked.
 
