@@ -1,0 +1,24 @@
+---
+import Bracketed from '~/components/Bracketed.astro';
+
+interface Props {
+  id: string;
+  title: string;
+  /** Rule above the bar; leave off when the bar opens its panel. */
+  rule?: boolean;
+}
+
+const { id, title, rule = false } = Astro.props;
+---
+
+<div
+  class:list={[
+    'mx-pad flex min-h-15 items-center justify-between gap-4 uppercase',
+    rule && 'border-t border-rule',
+  ]}
+>
+  <h2 id={id}>
+    <Bracketed>{title}</Bracketed>
+  </h2>
+  <slot />
+</div>

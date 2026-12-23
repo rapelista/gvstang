@@ -1,0 +1,17 @@
+---
+import TitleText from '~/components/TitleText.astro';
+
+interface Props {
+  title: string;
+  lang?: 'en' | 'id';
+}
+
+const { title, lang } = Astro.props;
+---
+
+<h1
+  lang={lang}
+  class="-ml-[0.04em] font-display text-headline-post font-extrabold text-balance wrap-break-word uppercase font-stretch-100% sm:font-stretch-108%"
+>
+  <TitleText title={title} />
+</h1>

@@ -1,0 +1,166 @@
+---
+import { Image } from 'astro:assets';
+
+import Keyword from '~/components/Keyword.astro';
+import brain40 from '~/assets/tissue/brain-blue-40x.webp';
+import brain100 from '~/assets/tissue/brain-blue-100x.webp';
+import brain200 from '~/assets/tissue/brain-blue-200x.webp';
+import brain400 from '~/assets/tissue/brain-blue-400x.webp';
+import { SITE } from '~/configs/site';
+import { footCell, grid12 } from '~/lib/ui';
+
+/** `focus` is the object-position class that keeps the best part in view. */
+const TISSUES = {
+  40: { src: brain40, focus: 'object-[58%_50%]' },
+  100: { src: brain100, focus: 'object-[62%_50%]' },
+  200: { src: brain200, focus: 'object-[64%_50%]' },
+  400: { src: brain400, focus: 'object-[62%_50%]' },
+};
+
+interface Props {
+  /** `full` fills the viewport, `half` is an archive header, `post` grows with its title. */
+  variant: 'full' | 'half' | 'post';
+  /** Which photo: the site zooms in from 404 (40×) to the homepage (400×). */
+  magnification: keyof typeof TISSUES;
+  /** Darkens the photo for smaller or longer text. */
+  dimmed?: boolean;
+}
+
+const { variant, magnification, dimmed = true } = Astro.props;
+const { src, focus } = TISSUES[magnification];
+const isPost = variant === 'post';
+const label = 'self-center whitespace-nowrap uppercase max-lg:hidden';
+const mark =
+  'cross pointer-events-none absolute top-1/2 z-2 -mt-1.75 max-sm:hidden';
+---
+
+<header
+  data-frame
+  class:list={[
+    '@container relative isolate grid overflow-hidden rounded-frame bg-frame',
+    variant === 'full' && 'min-h-(--frame-h) [--frame-h:var(--frame-full)]',
+    variant === 'half' && 'min-h-(--frame-h) [--frame-h:var(--frame-half)]',
+    isPost && 'min-h-[clamp(460px,66svh,760px)]',
+  ]}
+>
+  <div class="absolute inset-0 motion-safe:animate-settle">
+    {/* The photos are enlarged 1024px scans, so `sizes` ignores the cover
+        crop: a wider file would add bytes, not detail. */}
+    <Image
+      src={src}
+      alt={`Microscope view of cerebellum tissue at ${magnification}×, silver stained, shown in deep blue.`}
+      widths={[1280, 1792, 2304]}
+      sizes="100vw"
+      priority
+      class:list={[
+        'absolute -top-[3%] -left-[3%] h-[106%] w-[106%] max-w-none object-cover motion-safe:animate-drift',
+        focus,
+      ]}
+    />
+  </div>
+  <div
+    aria-hidden="true"
+    class:list={[
+      'grain pointer-events-none absolute inset-0 z-1',
+      dimmed && 'bg-scrim',
+    ]}
+  ></div>
+  <div
+    data-reticle
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 z-2 opacity-0 transition-opacity duration-220 ease-out data-on:opacity-100"
+  >
+    <i data-reticle-x class="absolute top-0 left-0 h-full w-px bg-hair"></i>
+    <i data-reticle-y class="absolute top-0 left-0 h-px w-full bg-hair"></i>
+  </div>
+  {!isPost && (
+    <>
+      <span aria-hidden="true" class={`${mark} left-pad`} />
+      <span aria-hidden="true" class={`${mark} right-pad`} />
+    </>
+  )}
+  <div
+    class={`${grid12} relative z-3 grid-rows-[minmax(var(--bar),auto)_1fr_auto] px-pad pt-pad`}
+  >
+    <div class={`${label} col-span-4`}>
+      <Keyword />
+    </div>
+    <p
+      data-readout
+      aria-hidden="true"
+      class={`${label} col-start-9 -col-end-1 justify-self-end`}
+    >
+      [ X 0000 / Y 0000 ]
+    </p>
+    <div
+      class:list={[
+        'col-start-(--start) -col-end-1 row-start-2',
+        variant === 'full' ? 'self-center py-6' : 'self-end pt-8 pb-7',
+      ]}
+    >
+      <slot />
+    </div>
+    <div class="col-span-full row-start-3 flex flex-wrap items-center justify-between gap-x-gutter border-t border-rule pb-1.5 whitespace-nowrap uppercase sm:grid sm:grid-cols-12 sm:pb-0">
+      <p
+        class:list={[
+          footCell,
+          'col-span-2 lg:flex',
+          isPost ? 'hidden' : 'flex sm:hidden',
+        ]}
+      >
+        {SITE.name}
+      </p>
+      <p class={`${footCell} col-span-2 hidden lg:flex`}>
+        Brain, {magnification}×
+      </p>
+      <slot name="foot" />
+    </div>
+  </div>
+</header>
+
+<script>
+  // Crosshair and coordinates that follow a mouse over the frame.
+  const frame = document.querySelector<HTMLElement>('[data-frame]');
+  const reticle = frame?.querySelector<HTMLElement>('[data-reticle]');
+  const lineX = frame?.querySelector<HTMLElement>('[data-reticle-x]');
+  const lineY = frame?.querySelector<HTMLElement>('[data-reticle-y]');
+  const readout = frame?.querySelector<HTMLElement>('[data-readout]');
+
+  if (
+    frame &&
+    reticle &&
+    lineX &&
+    lineY &&
+    readout &&
+    matchMedia('(hover: hover) and (pointer: fine)').matches
+  ) {
+    let x = 0;
+    let y = 0;
+    let queued = false;
+
+    const pad = (n: number) => String(n).padStart(4, '0');
+
+    const draw = () => {
+      queued = false;
+      lineX.style.transform = `translateX(${x}px)`;
+      lineY.style.transform = `translateY(${y}px)`;
+      readout.textContent = `[ X ${pad(x)} / Y ${pad(y)} ]`;
+    };
+
+    frame.addEventListener('pointermove', (event) => {
+      const box = frame.getBoundingClientRect();
+
+      x = Math.max(0, Math.round(event.clientX - box.left));
+      y = Math.max(0, Math.round(event.clientY - box.top));
+      reticle.dataset.on = '';
+
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(draw);
+    });
+
+    frame.addEventListener('pointerleave', () => {
+      delete reticle.dataset.on;
+    });
+  }
+</script>

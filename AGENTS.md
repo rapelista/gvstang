@@ -4,17 +4,19 @@
 
 Gvstang is Farih Akmal Haqiqi's personal technical blog, deployed at
 `https://akmal.is-a.dev`. It is a fully static **Astro 7** site with a dark-only
-"editorial/brutalist" design. Posts are Markdown, in English or Indonesian.
-Commit `97ad002` migrated the site from Next.js. That migration intentionally
-removed `/projects` and `/business/privacy`, so do not recreate those pages
-unless asked.
+"deep blue tissue" design: microscope photos in rounded frames above solid deep
+blue panels. The design source is `design/deep-blue-tissue/` (reference only;
+lint, Prettier and Tailwind ignore it). Posts are Markdown, in English or
+Indonesian. Commit `97ad002` migrated the site from Next.js. That migration
+intentionally removed `/projects` and `/business/privacy`, so do not recreate
+those pages unless asked.
 
 ## Architecture & Data Flow
 
 ```
 src/content/blog/*.md
   → src/content.config.ts      (glob loader + zod schema; id = filename without .md)
-  → src/lib/posts.ts           (ONLY data layer: getPosts, getAllTags, getPostsByTag, getPostTags, getReadingMinutes)
+  → src/lib/posts.ts           (ONLY data layer: getPosts, getNextPost, getAllTags, getPostsByTag, getPostTags, getReadingMinutes)
   → src/pages/**               (getStaticPaths + page frontmatter call lib helpers)
   → src/layouts/BaseLayout.astro → BaseHead (SEO/fonts/feeds) + SiteHeader/SiteFooter
   → src/components/*.astro     (presentation only, typed Props)
@@ -26,51 +28,54 @@ src/content/blog/*.md
   Tags come from the frontmatter `keywords` field.
 - `pages/blog/[slug].astro`: `render(post)` produces `Content` and `headings`.
   `buildToc(headings)` (`src/lib/toc.ts`) nests h3 under h2 and ignores h1/h4+.
-  Its output goes to `Toc.astro`, which renders itself recursively via
-  `Astro.self`.
+  Its output goes to `Toc.astro`, rendered twice: `variant="side"` (sticky
+  column from `lg`) and `variant="inline"` (fold-out below `lg`).
 - `pages/feed.xml.ts` builds RSS with `@astrojs/rss`. `@astrojs/sitemap`
   generates `sitemap-index.xml`, which `public/robots.txt` references. The
   sitemap omits tag archives and takes `lastmod` from post `updated` (else
   `published`) dates, which `astro.config.mjs` reads straight from the Markdown
   frontmatter.
 - Social cards (1200×630) are rendered at build time by `src/lib/og.ts` (satori
-  → `@resvg/resvg-js`, Bricolage Grotesque from
-  `@fontsource/bricolage-grotesque` plus local Plex Mono):
-  `pages/og/[slug].png.ts` per post, and `pages/og.png.ts` for every other page
-  (`SITE.image`, from `SITE.tagline`). Its colours are hex copies of the
-  `globals.css` tokens; keep them in sync. There is no `public/og.png`.
+  → `sharp`): `pages/og/[slug].png.ts` per post, and `pages/og.png.ts` for every
+  other page (`SITE.image`, from `SITE.tagline`). Satori cannot use variable
+  fonts, so it reads the static WOFF2 instances next to them. Its colours are
+  copies of the `globals.css` tokens; keep them in sync. Keep each PNG under 600
+  KB (WhatsApp's limit). There is no `public/og.png`.
 - SEO: pages pass `description`, `lang`, `noindex`, and `schema` (JSON-LD nodes
   from `src/lib/schema.ts`) to `BaseLayout`, which hands them to `BaseHead`. Tag
   pages with fewer than 2 posts are `noindex`. A `noindex` page has no
   canonical.
-- Client JS has a hard budget of two scripts:
-  - `Toc.astro`: a bundled `<script>` with an IntersectionObserver scroll-spy
-    that sets `aria-current="location"`.
-  - `SiteHeader.astro`: `<script is:inline define:vars={{ words: WORDS }}>`, a
-    keyword shuffle stored in `sessionStorage['gv:keyword']`.
+- Client JS is limited to these bundled component `<script>`s, all plain DOM
+  code and none needed to read the content:
+  - `SiteHeader.astro`: menu, and tucking the bar away while scrolling down.
+  - `Toc.astro`: scroll-spy that sets `aria-current="location"`.
+  - `Keyword.astro`: keyword shuffle stored in `sessionStorage['gv:keyword']`.
+  - `Frame.astro`: mouse crosshair and coordinates.
+  - `FrameLinks.astro`: the Malang clock.
 
   Do not add more client JS without being asked.
 
 ## Key Directories
 
-| Path                              | Purpose                                                                                                         |
-| --------------------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `src/content/blog/`               | Posts (`.md`). The filename is the URL slug.                                                                    |
-| `src/pages/`                      | Routes: `index`, `404`, `feed.xml.ts`, `blog/index`, `blog/[slug]`, `blog/tags/[tag]`                           |
-| `src/components/`                 | PascalCase `.astro` components (`PostCard`, `PostGrid`, `PageHeader`, `Toc`, …)                                 |
-| `src/layouts/`                    | `BaseLayout.astro`, the single page shell                                                                       |
-| `src/lib/`                        | Pure TS helpers: `posts`, `toc`, `date`, `url`, `schema` (JSON-LD), `ui` (class strings), `constants` (`WORDS`) |
-| `src/configs/site.ts`             | `SITE` constant: name, url, description, author, keywords, social links                                         |
-| `src/styles/globals.css`          | The only CSS entry: Tailwind v4 import, tokens, prose and code-block styling                                    |
-| `src/assets/fonts/ibm-plex-mono/` | Local Plex Mono WOFF2 subsets (Latin1 + Pi)                                                                     |
-| `public/`                         | Favicons (`favicon.svg` source, PNG/ICO renders), `manifest.webmanifest`, `robots.txt`                          |
+| Path                     | Purpose                                                                                                                                 |
+| ------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
+| `src/content/blog/`      | Posts (`.md`). The filename is the URL slug.                                                                                            |
+| `src/pages/`             | Routes: `index`, `404`, `feed.xml.ts`, `blog/index`, `blog/[slug]`, `blog/tags/[tag]`                                                   |
+| `src/components/`        | PascalCase `.astro` components (`Frame`, `Headline`, `PostRow`, `PostList`, `Toc`, …)                                                   |
+| `src/layouts/`           | `BaseLayout.astro`, the single page shell                                                                                               |
+| `src/lib/`               | Pure TS helpers: `posts`, `toc`, `date`, `url`, `title` (display-case splitting), `schema` (JSON-LD), `ui` (class strings), `constants` |
+| `src/configs/site.ts`    | `SITE` constant: name, url, description, author, keywords, social links                                                                 |
+| `src/styles/globals.css` | The only CSS entry: Tailwind v4 import, tokens, prose and code-block styling                                                            |
+| `src/assets/fonts/`      | Local variable Archivo and JetBrains Mono (latin), plus static instances for `og.ts`                                                    |
+| `src/assets/tissue/`     | Frame photos, grain texture, `credits.json` (all CC0)                                                                                   |
+| `public/`                | Favicons (`favicon.svg` source, PNG/ICO renders), `manifest.webmanifest`, `robots.txt`                                                  |
 
 ## Development Commands
 
 ```sh
 pnpm install          # from pnpm-lock.yaml
 pnpm dev              # astro dev
-pnpm build            # astro build → dist/ (needs network: Google Fonts via Astro fonts API)
+pnpm build            # astro build → dist/
 pnpm preview          # serve dist/
 pnpm check            # astro check (types + content schema)
 pnpm lint             # eslint . --max-warnings 0
@@ -117,36 +122,49 @@ Tailwind class-sorting plugin.
 - Dynamic routes type their static paths as
   `export const getStaticPaths = (async () => …) satisfies GetStaticPaths;` and
   pass data via `props`.
-- New pages wrap content in `<BaseLayout title description>` and use
-  `<PageHeader kicker={[…]} title=…>`. For post lists, use `<PostGrid>` with a
-  correct `headingLevel` (2 in archives, 3 under the homepage's "Latest" h2).
+- New pages wrap content in `<BaseLayout title description>` and open with a
+  `<Frame>`: `variant` is `full` (home, 404), `half` (archives) or `post`, and
+  `magnification` picks the photo (404 40×, posts 100×, archives 200×, home
+  400×). The page's single `<h1>` goes inside it: `Headline` for short fixed
+  lines, `PostHeadline` for titles that wrap. `<FrameLinks slot="foot" />` fills
+  the footer row.
+- Content below the frame sits in a `leaf` panel. For post lists, use
+  `<PostList>` with a correct `headingLevel` (2 in archives, 3 under an h2).
+- Titles are uppercased by CSS. Render them through `TitleText`, which keeps
+  camelCase identifiers such as `queryFn` in their own case.
+- Icons come from `Icon.astro`. The fonts have no `← → ↗` glyphs, so never type
+  arrows as text.
 
 **Styling (Tailwind v4, CSS-first, no `tailwind.config`)**
 
-- Theme values are CSS variables in `:root`, mapped through `@theme inline`.
-  Type and container tokens live in `@theme static` in `src/styles/globals.css`.
-- Use token classes only: `bg-background`, `text-foreground`, `text-primary`,
-  `text-muted-foreground`, `border-border`, `border-border-strong`, `text-h1`,
-  `text-meta`, `font-display`, `font-mono`, `max-w-shell`, `max-w-measure`, and
-  `hover:shadow-hard`. Do not use hex or arbitrary colors.
-- The accent token is **`primary`**. `accent` exists only as an alias.
-- The theme is dark only. There is no light theme, no `.dark` variant, and
-  `--radius` is 0. There are no gradients, blur, or soft shadows. Interaction is
-  shown by colour inversion.
-- Reusable class strings live in `src/lib/ui.ts` (`labelLink`, `labelChip`,
-  `buttonPrimary`, `tagLink`, `tocLink`, `sep`). Keep class names **literal** so
-  Tailwind can detect them. Never build them with `bg-${x}`. `PostGrid`'s
-  `itemClass` lookup table follows the same rule.
+- Colours, type and motion are tokens in `@theme` in `src/styles/globals.css`.
+  Values that change per breakpoint (`--inset`, `--pad`, `--gutter`, `--start`,
+  headline sizes, …) are `:root` variables, phone first, exposed as `p-pad`,
+  `gap-x-gutter`, `col-start-(--start)`, `text-headline`, and so on.
+- Everything aligns to one 12-column grid (`grid12`) whose text starts at column
+  `--start`: 1 on phones, 3 from `sm`, 5 from `lg`. Use `side` and `main` from
+  `src/lib/ui.ts` for the two areas.
+- Use token classes only: `bg-surround` (page), `bg-deep` (panels), `text-bone`,
+  `text-bone-dim`, `text-ink-dim` (secondary text on bone), `border-line`,
+  `border-edge`, `border-rule`, `text-label`, `text-lede`, `text-row`,
+  `font-display`, `font-mono`, `max-w-measure`. Tailwind's default palette is
+  removed. Do not use hex or arbitrary colors.
+- `font-mono text-label` is the body default; UI labels add `uppercase`, and
+  short ones are set in brackets with `Bracketed`: `[ Latest ]`. Titles and
+  prose use `font-display`.
+- The theme is dark only. Only frames and leaves are rounded (`rounded-frame`);
+  controls are square. There are no decorative gradients, blur, or soft shadows.
+  Interaction is shown by colour inversion (bone ↔ deep).
+- Reusable class strings live in `src/lib/ui.ts`. Keep class names **literal**
+  so Tailwind can detect them. Never build them with `bg-${x}`.
 - Compose conditional classes with `class:list={[...]}`. There is no clsx.
 - State styling uses ARIA/data attributes, for example `aria-[current=page]:`
-  and `group-data-[active=true]:`.
-- Hit targets are at least 44px (`h-11`). Chrome labels use
-  `font-mono text-meta uppercase` with a literal `/` separator:
-  `<span aria-hidden="true" class={sep}>/</span>`.
-- Post body styling comes from `.prose .prose-gq`. Code blocks are styled via
-  `pre.astro-code[data-language]` in CSS. Shiki uses the theme `vesper` with
-  `wrap: false`. One CSS override keys off a Shiki color literal, so re-check it
-  if you change the theme.
+  and `group-has-aria-expanded/nav:`.
+- Hit targets are at least 44px (`min-h-11`).
+- Decorative animation goes behind `motion-safe:`.
+- Post body styling is the `.prose` block in `globals.css` (no typography
+  plugin). Shiki uses the `codeTheme` object in `astro.config.mjs`, whose
+  colours are the `--color-code-*` tokens, with `wrap: false`.
 
 **Dates and i18n**
 
@@ -188,8 +206,8 @@ keywords: # optional; each one becomes a tag (/blog/tags/react-query)
 
 ## First Section
 
-Use `##` and `###` only. `PostHeader` renders the single `<h1>`, so do not start
-the body with `# Title`.
+Use `##` and `###` only. `PostHeadline` renders the single `<h1>`, so do not
+start the body with `# Title`.
 ```
 
 ## Important Files
@@ -197,11 +215,10 @@ the body with `# Title`.
 - `astro.config.mjs` configures the following:
   - `site` and `trailingSlash`/`build.format`
   - sitemap
-  - Shiki
+  - the Shiki theme
   - the Tailwind Vite plugin
-  - fonts: Bricolage Grotesque (`--font-display`) and Inter (`--font-sans`) via
-    Google, and IBM Plex Mono (`--font-mono`) via local subsets. Plex Mono is
-    local because Google's latin subset lacks the `← → ↗` arrows.
+  - fonts: local variable Archivo (`--font-display`, with a width axis for
+    `font-stretch-108%`) and JetBrains Mono (`--font-mono`)
 - The site URL is duplicated in `astro.config.mjs` (`site`),
   `src/configs/site.ts` (`SITE.url`), and `public/robots.txt`. Change all three
   together.
@@ -221,8 +238,7 @@ the body with `# Title`.
   direct dependency.
 - **TypeScript is pinned to `~6.0.3`**: `typescript-eslint` 8.76 requires TS
   `<6.1`, and `@astrojs/check` requires `^5 || ^6`. Do not bump it to TS 7.
-- ESLint 10 uses flat config. Tailwind v4 runs through `@tailwindcss/vite`, with
-  `@tailwindcss/typography` loaded via `@plugin` in CSS.
+- ESLint 10 uses flat config. Tailwind v4 runs through `@tailwindcss/vite`.
 - Deployment is Vercel (`vercel.json`: `framework: astro`, `cleanUrls: true`).
   There is no CI and there are no git hooks.
 - Never reintroduce Next/React dependencies or files (`next-env.d.ts`,

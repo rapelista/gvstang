@@ -1,3 +1,6 @@
+/** Display names of the post languages. */
+export const LANG_NAMES = { en: 'English', id: 'Indonesian' } as const;
+
 export const WORDS = [
   'async',
   'await',

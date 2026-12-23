@@ -1,117 +1,211 @@
 @import 'tailwindcss';
-@plugin '@tailwindcss/typography';
 
+/* The design source is reference material, not markup to generate classes for. */
+@source not '../../design';
+
+/* Responsive layout variables, phone first. Frames, panels and the nav all sit
+   on one 12-column grid whose text starts at column `--start`. */
 :root {
   color-scheme: dark;
 
-  --radius: 0rem;
+  --inset: clamp(10px, 1.5vw, 26px); /* page edge → panels, and between them */
+  --pad: 16px; /* panel edge → content */
+  --gutter: 8px;
+  --section: clamp(56px, 8vw, 120px);
+  --radius: 16px;
+  --bar: 56px;
+  --start: 1; /* shared left edge: nav, headline, body copy */
+  --bar-span: 12;
 
-  --background: oklch(0.15 0 0); /* #0B0B0B */
-  --foreground: oklch(0.96 0 0); /* #F2F2F2 */
-  --card: oklch(0.2 0 0); /* #161616 */
-  --card-foreground: oklch(0.96 0 0);
-  --popover: oklch(0.2 0 0);
-  --popover-foreground: oklch(0.96 0 0);
-  --primary: oklch(0.72 0.17 35); /* #FC7756 */
-  --primary-foreground: oklch(0.15 0 0);
-  --secondary: oklch(0.2 0 0);
-  --secondary-foreground: oklch(0.96 0 0);
-  --muted: oklch(0.2 0 0);
-  --muted-foreground: oklch(0.72 0 0); /* #A4A4A4 */
-  --accent: oklch(0.72 0.17 35);
-  --accent-foreground: oklch(0.15 0 0);
-  --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(0.34 0 0); /* #383838 */
-  --border-strong: oklch(0.52 0 0); /* #696969 */
-  --input: oklch(0.52 0 0);
-  --ring: oklch(0.72 0.17 35);
+  /* Minimum frame heights; a frame grows when its text needs more room. */
+  --frame-full: max(calc(100svh - 2 * var(--inset)), 560px);
+  --frame-half: clamp(440px, 64svh, 720px);
+
+  /* cqi resolves against the enclosing Frame. */
+  --headline: min(15.4cqi, 0.19 * var(--frame-full));
+  --headline-one: min(31cqi, 0.46 * var(--frame-half));
+  --headline-post: clamp(2rem, 11cqi, 4rem);
+}
+
+@media (width >= 40rem) {
+  :root {
+    --pad: 20px;
+    --gutter: 16px;
+    --radius: 20px;
+    --start: 3;
+    --bar-span: 8;
+    --headline: min(12.2cqi, 0.19 * var(--frame-full));
+    --headline-one: min(25cqi, 0.46 * var(--frame-half));
+    --headline-post: clamp(2.25rem, 7cqi, 5rem);
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --pad: 28px;
+    --start: 5;
+    --bar-span: 4;
+    --headline: min(10cqi, 0.19 * var(--frame-full));
+    --headline-one: min(20cqi, 0.46 * var(--frame-half));
+    --headline-post: clamp(2.25rem, 5.5cqi, 6.5rem);
+  }
 }
 
 @theme inline {
-  --radius-sm: var(--radius);
-  --radius-md: var(--radius);
-  --radius-lg: var(--radius);
-  --radius-xl: var(--radius);
+  --spacing-inset: var(--inset);
+  --spacing-pad: var(--pad);
+  --spacing-gutter: var(--gutter);
+  --spacing-section: var(--section);
+  --radius-frame: var(--radius);
 
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-border: var(--border);
-  --color-border-strong: var(--border-strong);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
+  --text-headline: var(--headline);
+  --text-headline--line-height: 0.82;
+  --text-headline--letter-spacing: -0.045em;
 
-  --shadow-hard: 4px 4px 0 0 var(--primary);
+  --text-headline-one: var(--headline-one);
+  --text-headline-one--line-height: 0.82;
+  --text-headline-one--letter-spacing: -0.045em;
+
+  --text-headline-post: var(--headline-post);
+  --text-headline-post--line-height: 0.92;
+  --text-headline-post--letter-spacing: -0.04em;
 }
 
 @theme static {
-  /* Fallback only; Astro's <Font cssVariable="--font-display" /> overrides it. */
+  --color-*: initial;
+  --color-surround: #15181d; /* page behind the panels */
+  --color-frame: #0a2482; /* under the photo while it loads */
+  --color-deep: #040a1c; /* panels */
+  --color-deeper: #020510; /* code blocks */
+  --color-code: #16234a; /* inline code */
+  --color-line: #1c2f5e; /* panel hairlines */
+  --color-edge: #4d66ab; /* control borders */
+  --color-bone: #f4f7fb;
+  --color-bone-dim: #c3d0e4;
+  --color-prose: #dfe6f2;
+  --color-ink-dim: #2c3b63; /* secondary text on bone */
+  --color-rule: rgb(244 247 251 / 0.62);
+  --color-hair: rgb(244 247 251 / 0.24);
+  --color-scrim: rgb(4 10 28 / 0.25);
+
+  /* Syntax colours, used by the Shiki theme in astro.config.mjs. */
+  --color-code-key: #86abff;
+  --color-code-str: #a3e4f2;
+  --color-code-fn: #ffffff;
+  --color-code-text: #c3d0e4;
+  --color-code-note: #8b9bbd;
+
+  /* Fallbacks only; Astro's <Font> overrides both. */
   --font-display: ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, monospace;
 
-  --container-shell: 80rem; /* max-w-shell: 1280px outer, 1200px content at lg padding */
-  --container-measure: 40rem; /* max-w-measure: 640px reading column */
+  --container-measure: 40rem; /* max-w-measure: reading column */
 
-  --text-display: clamp(2.75rem, 8vw, 6rem);
-  --text-display--line-height: 0.95;
-  --text-display--letter-spacing: -0.04em;
-  --text-display--font-weight: 800;
+  --text-label: 0.8125rem;
+  --text-label--line-height: 1.5;
 
-  --text-h1: clamp(2.25rem, 5.5vw, 4rem);
-  --text-h1--line-height: 1;
-  --text-h1--letter-spacing: -0.035em;
-  --text-h1--font-weight: 800;
+  --text-lede: clamp(1rem, 0.9rem + 0.4vw, 1.1875rem);
+  --text-lede--line-height: 1.5;
 
-  --text-title: clamp(1.75rem, 3.4vw, 2.5rem);
-  --text-title--line-height: 1.05;
-  --text-title--letter-spacing: -0.03em;
-  --text-title--font-weight: 800;
+  --text-item: 1.375rem;
+  --text-item--line-height: 1;
+  --text-item--letter-spacing: -0.03em;
 
-  --text-h2: clamp(1.625rem, 4.5vw, 2rem);
-  --text-h2--line-height: 1.1;
-  --text-h2--letter-spacing: -0.02em;
-  --text-h2--font-weight: 700;
+  --text-lead: clamp(1.3125rem, 1.1rem + 0.8vw, 1.625rem);
+  --text-lead--line-height: 1.42;
+  --text-lead--letter-spacing: -0.01em;
 
-  --text-h3: clamp(1.3125rem, 3.5vw, 1.5rem);
-  --text-h3--line-height: 1.2;
-  --text-h3--letter-spacing: -0.01em;
-  --text-h3--font-weight: 700;
+  --text-intro: clamp(1.5rem, 1.05rem + 2vw, 2.75rem);
+  --text-intro--line-height: 1.2;
+  --text-intro--letter-spacing: -0.02em;
 
-  --text-lead: clamp(1.1875rem, 3vw, 1.375rem);
-  --text-lead--line-height: 1.45;
+  --text-row: clamp(1.75rem, 1.2rem + 2.5vw, 3.25rem);
+  --text-row--line-height: 0.96;
+  --text-row--letter-spacing: -0.035em;
 
-  --text-body: clamp(1.0625rem, 1rem + 0.25vw, 1.125rem);
-  --text-body--line-height: 1.65;
+  --text-body: 1.125rem;
+  --text-body--line-height: 1.7;
 
-  --text-small: 0.9375rem;
-  --text-small--line-height: 1.5;
+  --text-small: 1.0625rem;
+  --text-small--line-height: 1.6;
 
-  --text-meta: 0.75rem;
-  --text-meta--line-height: 1.4;
-  --text-meta--letter-spacing: 0.08em;
-  --text-meta--font-weight: 500;
+  --text-toc: 0.9375rem;
+  --text-toc--line-height: 1.4;
+
+  --ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
+
+  --animate-settle: settle 400ms var(--ease-enter) backwards;
+  --animate-drift: drift 48s ease-in-out infinite alternate;
+  --animate-rise: rise 400ms var(--ease-enter) backwards;
+  --animate-blink: blink 1s steps(1, end) 5;
+
+  @keyframes settle {
+    from {
+      transform: scale(1.06);
+    }
+  }
+
+  @keyframes drift {
+    from {
+      transform: translate3d(-1.2%, -0.8%, 0);
+    }
+
+    to {
+      transform: translate3d(1.2%, 0.9%, 0);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      transform: translateY(102%);
+    }
+  }
+
+  @keyframes blink {
+    50% {
+      opacity: 0.25;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 240ms;
+}
+
+/* Registration mark: a 13px cross, drawn on frames and block quotes. */
+@utility cross {
+  width: 13px;
+  height: 13px;
+  background:
+    linear-gradient(var(--color-bone), var(--color-bone)) center / 13px 1px
+      no-repeat,
+    linear-gradient(var(--color-bone), var(--color-bone)) center / 1px 13px
+      no-repeat;
+}
+
+@utility grain {
+  /* Longhands: the shorthand would reset the `bg-scrim` beside it. */
+  background-image: url('~/assets/tissue/grain.png');
+  background-size: 160px 160px;
 }
 
 @layer base {
-  * {
-    @apply border-border;
-  }
-
   html {
+    background: var(--color-surround);
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
-    scrollbar-color: var(--border-strong) var(--background);
+    scrollbar-color: var(--color-edge) var(--color-surround);
+    /* In-page targets clear the floating nav bar. */
+    scroll-padding-top: calc(var(--inset) + var(--pad) + var(--bar) + 24px);
   }
 
   @media (prefers-reduced-motion: no-preference) {
@@ -121,49 +215,25 @@
   }
 
   body {
-    @apply flex min-h-svh flex-col bg-background font-sans text-body text-foreground antialiased;
+    @apply flex min-h-svh flex-col bg-surround p-inset font-mono text-label text-bone antialiased;
+  }
+
+  button {
+    cursor: pointer;
   }
 
   ::selection {
-    background: var(--primary);
-    color: var(--primary-foreground);
+    background: var(--color-bone);
+    color: var(--color-deep);
   }
 
   :focus-visible {
-    outline: 2px solid var(--ring);
-    outline-offset: 2px;
+    outline: 2px solid var(--color-bone);
+    outline-offset: 4px;
   }
 
   #main:focus-visible {
     outline: none;
-  }
-
-  h1,
-  h2,
-  h3,
-  h4 {
-    text-wrap: balance;
-    overflow-wrap: break-word;
-  }
-
-  p,
-  li,
-  dd,
-  blockquote,
-  figcaption {
-    text-wrap: pretty;
-  }
-
-  :is(h1, h2, h3, h4):lang(id) {
-    hyphens: auto;
-    hyphenate-limit-chars: 8 4 4;
-  }
-
-  @media (max-width: 47.9375rem) {
-    :is(p, li, dd, td, blockquote):lang(id) {
-      hyphens: auto;
-      hyphenate-limit-chars: 8 4 4;
-    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -171,350 +241,253 @@
     ::before,
     ::after {
       transition-duration: 0.01ms !important;
-      animation-duration: 0.01ms !important;
-      animation-iteration-count: 1 !important;
       scroll-behavior: auto !important;
     }
   }
 }
 
 @layer components {
-  .skip-link {
-    position: fixed;
-    top: 1rem;
-    left: 1rem;
-    z-index: 50;
-    padding: 0.75rem 1rem;
-    background: var(--primary);
-    color: var(--primary-foreground);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    line-height: 1.4;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    transform: translateY(-200%);
-  }
-
-  .skip-link:focus-visible {
-    transform: translateY(0);
-    outline: 2px solid var(--foreground);
-    outline-offset: 2px;
-  }
-}
-
-/* Unlayered: must beat Shiki's inline style and the typography plugin. */
-pre.astro-code {
-  background-color: var(--card) !important;
-}
-
-/* Vesper comments are #8b8b8b94, about 2.6:1 on --card. Raise to 7.3:1. */
-pre.astro-code span[style*='8b8b8b94' i] {
-  color: var(--muted-foreground) !important;
-}
-
-/* Code blocks (§5.11) */
-pre.astro-code {
-  margin: 2rem 0;
-  padding: 0;
-  border: 2px solid var(--border-strong);
-  border-radius: 0;
-  overflow-x: auto;
-  font-family: var(--font-mono);
-  font-size: 0.875rem;
-  font-weight: 400;
-  line-height: 1.6;
-  tab-size: 2;
-}
-
-pre.astro-code:focus-visible {
-  outline-offset: -2px;
-}
-
-pre.astro-code > code {
-  display: block;
-  box-sizing: border-box;
-  width: max-content;
-  min-width: 100%;
-  padding: 1rem;
-  border: 0;
-  background: none;
-  font: inherit;
-  color: inherit;
-}
-
-/* Label strip: full-width bar that spans the scroll width + a label pinned to the left edge. */
-pre.astro-code[data-language] {
-  display: grid;
-  grid-template-columns: minmax(max-content, 1fr);
-  grid-template-rows: 2rem auto;
-}
-
-pre.astro-code[data-language] > code {
-  grid-area: 2 / 1;
-}
-
-pre.astro-code[data-language]::after {
-  content: '';
-  grid-area: 1 / 1;
-  box-sizing: border-box;
-  border-bottom: 2px solid var(--border-strong);
-  background: var(--background);
-}
-
-pre.astro-code[data-language]::before {
-  content: attr(data-language);
-  grid-area: 1 / 1;
-  z-index: 1;
-  position: sticky;
-  left: 0;
-  justify-self: start;
-  padding: 0 1rem;
-  line-height: calc(2rem - 2px);
-  font-size: 0.75rem;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--muted-foreground);
-}
-
-pre.astro-code[data-language='plaintext']::before {
-  content: 'text';
-}
-
-/* Prose overrides (§6) */
-.prose-gq {
-  --tw-prose-body: var(--foreground);
-  --tw-prose-headings: var(--foreground);
-  --tw-prose-lead: var(--foreground);
-  --tw-prose-links: var(--foreground);
-  --tw-prose-bold: var(--foreground);
-  --tw-prose-counters: var(--muted-foreground);
-  --tw-prose-bullets: var(--primary);
-  --tw-prose-hr: var(--foreground);
-  --tw-prose-quotes: var(--foreground);
-  --tw-prose-quote-borders: var(--primary);
-  --tw-prose-captions: var(--muted-foreground);
-  --tw-prose-code: var(--foreground);
-  --tw-prose-pre-code: var(--foreground);
-  --tw-prose-pre-bg: var(--card);
-  --tw-prose-th-borders: var(--border-strong);
-  --tw-prose-td-borders: var(--border);
-
-  max-width: var(--container-measure);
-  color: var(--foreground);
-  font-size: var(--text-body);
-  line-height: 1.65;
-
-  & > :first-child {
-    margin-top: 0;
-  }
-
-  & > :last-child {
-    margin-bottom: 0;
-  }
-
-  :where(p):not(:where(.not-prose, .not-prose *)) {
-    margin: 1.25em 0;
-  }
-
-  :where(h1, h2):not(:where(.not-prose, .not-prose *)) {
-    margin: 3.5rem 0 1rem;
+  .prose {
+    color: var(--color-prose);
     font-family: var(--font-display);
-    font-size: var(--text-h2);
-    font-weight: 700;
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-    color: var(--foreground);
-    scroll-margin-top: 2rem;
-  }
-
-  :where(h3):not(:where(.not-prose, .not-prose *)) {
-    margin: 2.5rem 0 0.75rem;
-    font-family: var(--font-display);
-    font-size: var(--text-h3);
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -0.01em;
-    color: var(--foreground);
-    scroll-margin-top: 2rem;
-  }
-
-  :where(h4):not(:where(.not-prose, .not-prose *)) {
-    margin: 2rem 0 0.5rem;
-    font-family: var(--font-display);
-    font-size: 1.125rem;
-    font-weight: 700;
-    line-height: 1.35;
-    color: var(--foreground);
-  }
-
-  :where(a):not(:where(.not-prose, .not-prose *)) {
-    color: var(--foreground);
-    font-weight: inherit;
-    text-decoration-line: underline;
-    text-decoration-color: var(--primary);
-    text-decoration-thickness: 2px;
-    text-underline-offset: 4px;
-  }
-
-  :where(a):not(:where(.not-prose, .not-prose *)):hover {
-    background-color: var(--primary);
-    color: var(--primary-foreground);
-    text-decoration-color: transparent;
-  }
-
-  :where(strong):not(:where(.not-prose, .not-prose *)) {
-    color: inherit;
-    font-weight: 600;
-  }
-
-  :where(ul):not(:where(.not-prose, .not-prose *)) {
-    margin: 1.25em 0;
-    padding-inline-start: 1.25em;
-    list-style-type: square;
-  }
-
-  :where(ol):not(:where(.not-prose, .not-prose *)) {
-    margin: 1.25em 0;
-    padding-inline-start: 1.5em;
-    list-style-type: decimal;
-  }
-
-  :where(li):not(:where(.not-prose, .not-prose *)) {
-    margin: 0.5em 0;
-    padding-inline-start: 0.375em;
-  }
-
-  :where(ul > li):not(:where(.not-prose, .not-prose *))::marker {
-    color: var(--primary);
-  }
-
-  :where(ol > li):not(:where(.not-prose, .not-prose *))::marker {
-    color: var(--muted-foreground);
-    font-family: var(--font-mono);
-    font-size: 0.875em;
-    font-weight: 500;
-  }
-
-  :where(blockquote):not(:where(.not-prose, .not-prose *)) {
-    margin: 2rem 0;
-    padding: 0 0 0 1.25rem;
-    border-inline-start: 2px solid var(--primary);
-    color: var(--foreground);
-    font-style: normal;
-    font-weight: 400;
-    quotes: none;
-  }
-
-  :where(blockquote p):not(:where(.not-prose, .not-prose *))::before,
-  :where(blockquote p):not(:where(.not-prose, .not-prose *))::after {
-    content: none;
-  }
-
-  :where(:not(pre) > code):not(:where(.not-prose, .not-prose *)) {
-    padding: 0.125em 0.375em;
-    border: 1px solid var(--border);
-    background: var(--card);
-    color: var(--foreground);
-    font-family: var(--font-mono);
-    font-size: 0.875em;
-    font-weight: 400;
+    font-size: var(--text-body);
+    line-height: 1.7;
     overflow-wrap: break-word;
-  }
 
-  :where(:not(pre) > code):not(:where(.not-prose, .not-prose *))::before,
-  :where(:not(pre) > code):not(:where(.not-prose, .not-prose *))::after {
-    content: none;
-  }
+    & > * {
+      max-width: var(--container-measure);
+    }
 
-  :where(hr):not(:where(.not-prose, .not-prose *)) {
-    margin: 3rem 0;
-    border: 0;
-    border-top: 2px solid var(--foreground);
-  }
+    & > * + * {
+      margin-top: 1.35em;
+    }
 
-  :where(table):not(:where(.not-prose, .not-prose *)) {
-    width: 100%;
-    margin: 2rem 0;
-    border: 2px solid var(--border-strong);
-    border-collapse: collapse;
-    table-layout: auto;
-    font-size: var(--text-small);
-    line-height: 1.5;
-  }
+    strong {
+      color: var(--color-bone);
+      font-weight: 700;
+    }
 
-  :where(thead):not(:where(.not-prose, .not-prose *)) {
-    border-bottom: 2px solid var(--border-strong);
-  }
+    h2,
+    h3 {
+      color: var(--color-bone);
+      text-wrap: balance;
+    }
 
-  :where(th):not(:where(.not-prose, .not-prose *)) {
-    padding: 0.625rem 0.75rem;
-    color: var(--muted-foreground);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-align: start;
-    text-transform: uppercase;
-    vertical-align: bottom;
-    overflow-wrap: anywhere;
-  }
+    h2 {
+      font-size: clamp(1.625rem, 1.3rem + 1.3vw, 2.125rem);
+      font-weight: 800;
+      font-stretch: 108%;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+    }
 
-  :where(td):not(:where(.not-prose, .not-prose *)) {
-    padding: 0.625rem 0.75rem;
-    vertical-align: top;
-    overflow-wrap: anywhere;
-  }
+    h3 {
+      font-size: clamp(1.25rem, 1.15rem + 0.4vw, 1.4375rem);
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
 
-  :where(tbody tr):not(:where(.not-prose, .not-prose *)) {
-    border-bottom: 1px solid var(--border);
-  }
+    h3 strong {
+      font-weight: inherit;
+    }
 
-  :where(tbody tr:last-child):not(:where(.not-prose, .not-prose *)) {
-    border-bottom: 0;
-  }
+    & > * + h2 {
+      margin-top: 72px;
+    }
 
-  :where(th + th, td + td):not(:where(.not-prose, .not-prose *)) {
-    border-inline-start: 1px solid var(--border);
-  }
+    & > * + h3 {
+      margin-top: 44px;
+    }
 
-  :where(img):not(:where(.not-prose, .not-prose *)) {
-    max-width: 100%;
-    height: auto;
-    margin: 2rem 0;
-    border: 2px solid var(--border-strong);
-    border-radius: 0;
-  }
+    & > h2 + * {
+      margin-top: 20px;
+    }
 
-  :where(figure):not(:where(.not-prose, .not-prose *)) {
-    margin: 2rem 0;
-  }
+    & > h3 + * {
+      margin-top: 12px;
+    }
 
-  :where(figure > img):not(:where(.not-prose, .not-prose *)) {
-    margin: 0;
-  }
+    a {
+      color: var(--color-bone);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 4px;
+    }
 
-  :where(figcaption):not(:where(.not-prose, .not-prose *)) {
-    margin-top: 0.75rem;
-    color: var(--muted-foreground);
-    font-family: var(--font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
+    @media (hover: hover) {
+      a:hover {
+        text-decoration-thickness: 3px;
+      }
+    }
 
-  /* Heading hugs its content. `:is()` takes pre.astro-code's specificity, so
-     this (0,2,1) also beats the unlayered `pre.astro-code { margin }` (0,1,1). */
-  :where(h1, h2, h3, h4):not(:where(.not-prose, .not-prose *))
-    + :is(p, ul, ol, blockquote, table, figure, pre.astro-code) {
-    margin-top: 0;
-  }
-}
+    li {
+      position: relative;
+      padding-left: 32px;
+    }
 
-/* Article only: first paragraph is a lead when it is the very first element. */
-.prose-gq-lead > p:first-child {
-  font-size: var(--text-lead);
-  line-height: 1.45;
+    li + li,
+    li > :is(ul, ol) {
+      margin-top: 0.55em;
+    }
+
+    ul > li::before {
+      content: '';
+      position: absolute;
+      top: calc(0.85em - 3px);
+      left: 2px;
+      width: 7px;
+      height: 7px;
+      background: var(--color-edge);
+    }
+
+    ol {
+      counter-reset: item;
+    }
+
+    ol > li {
+      counter-increment: item;
+    }
+
+    ol > li::before {
+      content: counter(item);
+      position: absolute;
+      top: 0;
+      left: 0;
+      color: var(--color-bone-dim);
+      font: 400 0.9375rem/2.04 var(--font-mono);
+    }
+
+    code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+    }
+
+    :not(pre) > code {
+      padding: 0.12em 0.38em;
+      background: var(--color-code);
+      color: var(--color-bone);
+      overflow-wrap: anywhere;
+    }
+
+    /* Background and token colours come inline from the Shiki theme. */
+    pre {
+      max-width: none;
+      margin-top: 28px;
+      padding: 16px 16px 20px;
+      box-shadow: inset 0 0 0 1px var(--color-line);
+      font: 400 0.875rem/1.75 var(--font-mono);
+      tab-size: 2;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--color-edge) transparent;
+    }
+
+    pre code {
+      font-size: inherit;
+    }
+
+    pre + * {
+      margin-top: 28px;
+    }
+
+    pre:not([data-language='text'], [data-language='plaintext'])::before {
+      content: attr(data-language);
+      position: sticky;
+      left: 0;
+      display: block;
+      width: max-content;
+      margin-bottom: 14px;
+      color: var(--color-code-note);
+      font-size: var(--text-label);
+      text-transform: uppercase;
+    }
+
+    blockquote {
+      position: relative;
+      margin-top: 28px;
+      padding: 24px 22px;
+      color: var(--color-bone);
+      font-size: 1.1875rem;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    blockquote + * {
+      margin-top: 28px;
+    }
+
+    blockquote > * + * {
+      margin-top: 0.75em;
+    }
+
+    blockquote::before,
+    blockquote::after {
+      @apply cross;
+
+      content: '';
+      position: absolute;
+    }
+
+    blockquote::before {
+      top: 0;
+      left: 0;
+    }
+
+    blockquote::after {
+      right: 0;
+      bottom: 0;
+    }
+
+    table {
+      width: 100%;
+      max-width: none;
+      table-layout: fixed;
+      border-collapse: collapse;
+      font-size: 1.0625rem;
+      line-height: 1.5;
+    }
+
+    th,
+    td {
+      padding: 14px 14px 14px 0;
+      border-bottom: 1px solid var(--color-line);
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      border-bottom-color: var(--color-rule);
+      color: var(--color-bone);
+      font: 400 var(--text-label) / 1.5 var(--font-mono);
+      text-transform: uppercase;
+    }
+
+    hr {
+      margin-top: 56px;
+      border-top: 1px solid var(--color-rule);
+    }
+
+    hr + * {
+      margin-top: 28px;
+      color: var(--color-bone-dim);
+    }
+
+    @media (width >= 40rem) {
+      pre {
+        padding: 20px 24px 24px;
+      }
+
+      blockquote {
+        margin-inline: 40px;
+        padding: 26px 30px;
+        font-size: 1.25rem;
+      }
+
+      th,
+      td {
+        padding-right: 20px;
+      }
+    }
+  }
 }

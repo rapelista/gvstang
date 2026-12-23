@@ -1,18 +1,22 @@
-// 44px hit area, about 25px visual chip
-export const labelLink =
-  'group inline-flex h-11 items-center font-mono text-meta uppercase text-foreground';
+/** The 12-column grid shared by the nav, frames and panels. */
+export const grid12 = 'grid grid-cols-12 gap-x-gutter';
 
-export const labelChip =
-  'px-2 py-1 group-hover:bg-primary group-hover:text-primary-foreground group-data-[active=true]:bg-foreground group-data-[active=true]:text-background group-data-[active=true]:group-hover:bg-foreground group-data-[active=true]:group-hover:text-background';
+/** Grid areas either side of `--start`; both are full width on phones. */
+export const side = 'col-span-full sm:col-start-1 sm:col-end-(--start)';
+export const main = 'col-start-(--start) -col-end-1';
 
-export const buttonPrimary =
-  'inline-flex h-11 items-center justify-center border-2 border-primary bg-primary px-5 font-mono text-meta uppercase text-primary-foreground hover:bg-background hover:text-primary active:bg-primary active:text-primary-foreground';
+/** Solid panel below a frame. `overflow-clip` keeps sticky children working. */
+export const leaf = 'mt-inset overflow-clip rounded-frame bg-deep';
 
-/** Separator: <span aria-hidden="true" class={sep}>/</span> */
-export const sep = 'text-muted-foreground';
+/** Inline link with an icon; 44px hit area. */
+export const iconLink =
+  'inline-flex min-h-11 items-center gap-1.75 underline-offset-5 hover:underline';
 
-export const tagLink =
-  'inline-flex h-9 items-center border-2 border-foreground px-3 font-mono text-meta uppercase text-foreground hover:border-primary hover:bg-primary hover:text-primary-foreground aria-[current=page]:bg-foreground aria-[current=page]:text-background aria-[current=page]:hover:border-foreground aria-[current=page]:hover:bg-foreground aria-[current=page]:hover:text-background';
+/** Frame footer cell, with a ruler tick on its column edge from tablet up. */
+export const footCell =
+  'relative min-h-11 items-center sm:min-h-15 sm:before:absolute sm:before:top-0 sm:before:left-0 sm:before:h-2 sm:before:w-px sm:before:bg-rule';
 
-export const tocLink =
-  '-ml-px block border-l-2 border-transparent py-1.5 text-small text-muted-foreground hover:text-foreground aria-[current=location]:border-primary aria-[current=location]:text-foreground focus-visible:-outline-offset-2';
+export const button =
+  'inline-flex min-h-13 items-center gap-3 px-5.5 whitespace-nowrap uppercase transition-colors duration-150 ease-out';
+export const buttonDeep = 'bg-deep text-bone hover:bg-bone hover:text-deep';
+export const buttonBone = 'bg-bone text-deep hover:bg-deep hover:text-bone';

@@ -4,6 +4,9 @@ dist
 
 public
 
+# Ignore the design source (reference only):
+design
+
 # Ignore dependencies:
 pnpm-lock.yaml
 

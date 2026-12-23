@@ -1,0 +1,13 @@
+---
+import { splitTitle } from '~/lib/title';
+
+interface Props {
+  title: string;
+}
+
+const { title } = Astro.props;
+---
+
+{splitTitle(title).map(({ text, keepCase }) =>
+  keepCase ? <span class="normal-case">{text}</span> : text,
+)}

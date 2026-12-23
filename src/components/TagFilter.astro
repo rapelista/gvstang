@@ -1,36 +1,46 @@
 ---
 import type { Tag } from '~/lib/posts';
-import { tagLink } from '~/lib/ui';
+import { grid12, main, side } from '~/lib/ui';
 
 interface Props {
   tags: Tag[];
+  /** Slug of the tag being shown; none on the full archive. */
   current?: string;
+  /** Number of posts listed below. */
+  count: number;
 }
 
-const { tags, current } = Astro.props;
+const { tags, current, count } = Astro.props;
+
+const links = [
+  { href: '/blog', label: 'All', isCurrent: !current },
+  ...tags.map(({ slug, label }) => ({
+    href: `/blog/tags/${slug}`,
+    label,
+    isCurrent: slug === current,
+  })),
+];
 ---
 
-<nav aria-label="Filter posts by tag" class="py-6">
-  <ul role="list" class="flex flex-wrap gap-2">
-    <li>
-      <a
-        href="/blog"
-        aria-current={!current ? 'page' : undefined}
-        class={tagLink}
-      >
-        All
-      </a>
-    </li>
-    {tags.map((tag) => (
-      <li>
-        <a
-          href={`/blog/tags/${tag.slug}`}
-          aria-current={current === tag.slug ? 'page' : undefined}
-          class={tagLink}
-        >
-          {tag.label}
-        </a>
-      </li>
-    ))}
-  </ul>
-</nav>
+<div
+  class={`${grid12} items-start gap-y-5 px-pad py-[clamp(32px,4.5vw,64px)] uppercase`}
+>
+  <p class={`${side} flex min-h-11 items-center`}>
+    {count} {count === 1 ? 'post' : 'posts'}
+  </p>
+  <nav aria-label="Filter posts by tag" class={main}>
+    <ul role="list" class="flex flex-wrap gap-2">
+      {links.map(({ href, label, isCurrent }) => (
+        <li>
+          <a
+            href={href}
+            aria-current={isCurrent ? 'page' : undefined}
+            class="inline-flex min-h-11 items-center border border-edge px-4 whitespace-nowrap transition-colors duration-150 ease-out hover:bg-line active:bg-bone-dim active:text-deep aria-[current=page]:border-bone aria-[current=page]:bg-bone aria-[current=page]:text-deep"
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
+</div>

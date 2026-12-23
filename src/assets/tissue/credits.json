@@ -1,0 +1,48 @@
+{
+  "images": [
+    {
+      "file": "brain-blue-400x.webp",
+      "title": "Cerebellum Cross Section",
+      "magnification": "400x",
+      "stain": "Silver impregnation",
+      "author": "Berkshire Community College Bioscience Image Library (bccoer)",
+      "source": "https://www.flickr.com/photos/146824358@N03/28184897798",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Enlarged from 1024 px, light and dark inverted, regraded to deep blue"
+    },
+    {
+      "file": "brain-blue-200x.webp",
+      "title": "Cerebellum Cross Section",
+      "magnification": "200x",
+      "stain": "Silver impregnation",
+      "author": "Berkshire Community College Bioscience Image Library (bccoer)",
+      "source": "https://www.flickr.com/photos/146824358@N03/42013392572",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Enlarged from 1024 px, light and dark inverted, regraded to deep blue"
+    },
+    {
+      "file": "brain-blue-100x.webp",
+      "title": "Cerebellum Cross Section",
+      "magnification": "100x",
+      "stain": "Silver impregnation",
+      "author": "Berkshire Community College Bioscience Image Library (bccoer)",
+      "source": "https://www.flickr.com/photos/146824358@N03/27187962937",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Enlarged from 1024 px, light and dark inverted, regraded to deep blue"
+    },
+    {
+      "file": "brain-blue-40x.webp",
+      "title": "Cerebellum Cross Section",
+      "magnification": "40x",
+      "stain": "Silver impregnation",
+      "author": "Berkshire Community College Bioscience Image Library (bccoer)",
+      "source": "https://www.flickr.com/photos/146824358@N03/40559391653",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Enlarged from 1024 px, light and dark inverted, regraded to deep blue"
+    }
+  ]
+}

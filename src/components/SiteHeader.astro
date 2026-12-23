@@ -1,62 +1,153 @@
 ---
-import SocialLinks from '~/components/SocialLinks.astro';
-import { WORDS } from '~/lib/constants';
-import { labelChip, labelLink } from '~/lib/ui';
+import Bracketed from '~/components/Bracketed.astro';
+import Icon from '~/components/Icon.astro';
+import { SITE } from '~/configs/site';
+import { grid12 } from '~/lib/ui';
 import { pagePath } from '~/lib/url';
 
 const pathname = pagePath(Astro.url);
 const isBlog = pathname === '/blog' || pathname.startsWith('/blog/');
+
+const [code, section] =
+  pathname === '/' ? ['01', 'Home'] : isBlog ? ['02', 'Blog'] : ['404', 'Lost'];
+
+const items = [
+  { href: '/', label: 'Home', magnification: '400×', isCurrent: false },
+  { href: '/blog', label: 'Blog', magnification: '200×', isCurrent: isBlog },
+  { href: SITE.links.github, label: 'GitHub' },
+  { href: SITE.links.linkedin, label: 'LinkedIn' },
+  { href: '/feed.xml', label: 'RSS' },
+];
+
+const barButton =
+  'grid size-(--bar) place-items-center transition-colors duration-150 ease-out hover:bg-bone hover:text-deep focus-visible:-outline-offset-4';
 ---
 
-<header class="border-b-2 border-foreground">
-  <div class="mx-auto flex h-14 w-full max-w-shell items-center justify-between gap-4 px-5 md:h-16 md:px-8 lg:px-10">
-    <div class="flex items-center gap-3">
-      <a
-        href="/"
-        aria-current={pathname === '/' ? 'page' : undefined}
-        class="inline-flex h-11 items-center font-display text-2xl font-extrabold tracking-[-0.03em] text-foreground hover:text-primary"
-      >
-        Gvstang
+<header
+  data-site-header
+  class={`${grid12} pointer-events-none fixed inset-x-[calc(var(--inset)+var(--pad))] top-[calc(var(--inset)+var(--pad))] z-20 transition-transform duration-220 ease-enter data-tucked:-translate-y-[calc(100%+var(--inset)+var(--pad)+2px)] data-tucked:duration-140 data-tucked:ease-exit`}
+>
+  <nav
+    aria-label="Main"
+    class="group/nav pointer-events-auto relative col-span-(--bar-span) col-start-(--start) bg-deep ring-1 ring-line [view-transition-name:nav]"
+  >
+    <div class="grid h-(--bar) grid-cols-[var(--bar)_minmax(0,1fr)_var(--bar)] items-center">
+      <a href="/" aria-label={`${SITE.name}, home`} class={barButton}>
+        <svg
+          width="20"
+          height="25"
+          viewBox="0 0 20 25"
+          fill="currentColor"
+          shape-rendering="crispEdges"
+          aria-hidden="true"
+        >
+          <path d="M5 0h15v5H5zM0 5h5v15H0zM10 10h10v5H10zM15 15h5v5h-5zM5 20h15v5H5z"></path>
+        </svg>
       </a>
+      <p class="text-center whitespace-nowrap uppercase">
+        <Bracketed>{code}</Bracketed> {section}
+      </p>
       <button
         type="button"
-        data-keyword
-        class="inline-flex h-7 cursor-pointer items-center border-2 border-primary px-2 font-mono text-xs font-medium italic text-primary hover:bg-primary hover:text-primary-foreground motion-safe:active:translate-x-px motion-safe:active:translate-y-px"
+        aria-label="Menu"
+        aria-expanded="false"
+        aria-controls="menu"
+        class={barButton}
       >
-        <span data-keyword-text>await</span>
-        <span class="sr-only">: shuffle keyword</span>
+        <Icon name="menu" class="group-has-aria-expanded/nav:hidden" />
+        <Icon name="close" class="hidden group-has-aria-expanded/nav:block" />
       </button>
-      <script is:inline define:vars={{ words: WORDS }}>
-        const KEY = 'gv:keyword';
-        const button = document.querySelector('[data-keyword]');
-        const text = button.querySelector('[data-keyword-text]');
-        const stored = sessionStorage.getItem(KEY);
-
-        if (stored && words.includes(stored)) text.textContent = stored;
-
-        button.addEventListener('click', () => {
-          const options = words.filter((word) => word !== text.textContent);
-          const next = options[Math.floor(Math.random() * options.length)];
-
-          text.textContent = next;
-          sessionStorage.setItem(KEY, next);
-        });
-      </script>
     </div>
-    <nav aria-label="Primary">
-      <ul role="list" class="-mr-2 flex items-center gap-1 md:gap-2">
+    <ul
+      id="menu"
+      role="list"
+      class="invisible absolute max-h-[calc(100svh-2*(var(--inset)+var(--pad))-var(--bar))] overflow-y-auto overscroll-contain inset-x-0 top-full -translate-y-2 divide-y divide-line border-t border-line bg-deep opacity-0 ring-1 ring-line transition-[opacity,translate,visibility] duration-140 ease-exit group-has-aria-expanded/nav:visible group-has-aria-expanded/nav:translate-y-0 group-has-aria-expanded/nav:opacity-100 group-has-aria-expanded/nav:duration-220 group-has-aria-expanded/nav:ease-enter"
+    >
+      {items.map(({ href, label, magnification, isCurrent }, i) => (
         <li>
           <a
-            href="/blog"
-            class={labelLink}
-            data-active={isBlog ? 'true' : 'false'}
-            aria-current={pathname === '/blog' ? 'page' : undefined}
+            href={href}
+            target={magnification ? undefined : '_blank'}
+            rel={magnification ? undefined : 'noopener noreferrer'}
+            aria-current={
+              pathname === href ? 'page' : isCurrent ? 'true' : undefined
+            }
+            class="group/item grid min-h-15 grid-cols-[calc(var(--bar)-16px)_minmax(0,1fr)_auto] items-center px-4.5 transition-colors duration-150 ease-out hover:bg-bone hover:text-deep focus-visible:-outline-offset-4 active:bg-bone-dim active:text-deep"
           >
-            <span class={labelChip}>Blog</span>
+            <span>0{i + 1}</span>
+            <span class="font-display text-item font-extrabold uppercase font-stretch-108%">
+              {label}
+            </span>
+            {magnification ? (
+              <span class="flex items-center gap-2.5">
+                <i class="invisible size-2 bg-current group-aria-[current]/item:visible" />
+                {magnification}
+              </span>
+            ) : (
+              <span>
+                <Icon name="arrow-up-right" class="size-3.25" />
+                <span class="sr-only">(opens in a new tab)</span>
+              </span>
+            )}
           </a>
         </li>
-        <SocialLinks itemClass="hidden md:block" />
-      </ul>
-    </nav>
-  </div>
+      ))}
+    </ul>
+  </nav>
 </header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const nav = header?.querySelector('nav');
+  const toggle = nav?.querySelector('button');
+  const menu = nav?.querySelector('ul');
+
+  if (header && nav && toggle && menu) {
+    // The menu's visibility follows aria-expanded in CSS.
+    const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+    const setOpen = (open: boolean) =>
+      toggle.setAttribute('aria-expanded', String(open));
+
+    toggle.addEventListener('click', () => setOpen(!isOpen()));
+
+    menu.addEventListener('click', (event) => {
+      if ((event.target as Element).closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== 'Escape' || !isOpen()) return;
+      setOpen(false);
+      toggle.focus();
+    });
+
+    document.addEventListener('pointerdown', (event) => {
+      if (!nav.contains(event.target as Node)) setOpen(false);
+    });
+
+    nav.addEventListener('focusout', ({ relatedTarget }) => {
+      if (relatedTarget && !nav.contains(relatedTarget as Node)) {
+        setOpen(false);
+      }
+    });
+
+    // The bar steps aside while reading down and returns on the way up, or as
+    // soon as it receives focus.
+    let last = scrollY;
+
+    addEventListener(
+      'scroll',
+      () => {
+        const y = Math.max(0, scrollY);
+
+        if (Math.abs(y - last) < 6) return;
+        header.toggleAttribute('data-tucked', y > last && y > 120 && !isOpen());
+        last = y;
+      },
+      { passive: true },
+    );
+
+    nav.addEventListener('focusin', () =>
+      header.removeAttribute('data-tucked'),
+    );
+  }
+</script>

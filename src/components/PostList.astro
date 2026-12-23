@@ -1,0 +1,23 @@
+---
+import PostRow from '~/components/PostRow.astro';
+import type { Post } from '~/lib/posts';
+
+interface Props {
+  posts: Post[];
+  headingLevel: 2 | 3;
+}
+
+const { posts, headingLevel } = Astro.props;
+---
+
+{posts.length === 0 ? (
+  <p class="border-t border-line px-pad py-8 uppercase">No posts yet.</p>
+) : (
+  <ul role="list">
+    {posts.map((post) => (
+      <li>
+        <PostRow post={post} headingLevel={headingLevel} />
+      </li>
+    ))}
+  </ul>
+)}

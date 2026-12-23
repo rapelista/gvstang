@@ -1,0 +1,32 @@
+---
+interface Props {
+  /** Each entry is one line, sized to fit; wraps only if the reader widens the text. */
+  lines: string[];
+  /** `one` is the larger size for a single short word. */
+  size?: 'default' | 'one';
+}
+
+const { lines, size = 'default' } = Astro.props;
+
+const DELAYS = ['', '[animation-delay:40ms]', '[animation-delay:80ms]'];
+---
+
+<h1
+  class:list={[
+    'font-display font-extrabold wrap-anywhere uppercase font-stretch-100% sm:font-stretch-108%',
+    size === 'one' ? 'text-headline-one' : 'text-headline',
+  ]}
+>
+  {/* The negative margin lines the letter edge up with the column edge. */}
+  {lines.map((line, i) => (
+    <>
+      {i > 0 && ' '}
+      <span class="-ml-[0.045em] block overflow-y-clip">
+        <span class:list={['block motion-safe:animate-rise', DELAYS[i]]}>
+          {line}
+        </span>
+      </span>
+    </>
+  ))}
+  <slot />
+</h1>

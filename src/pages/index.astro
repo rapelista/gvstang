@@ -1,29 +1,60 @@
 ---
-import HomeHero from '~/components/HomeHero.astro';
-import PostGrid from '~/components/PostGrid.astro';
+import Bracketed from '~/components/Bracketed.astro';
+import Frame from '~/components/Frame.astro';
+import FrameLinks from '~/components/FrameLinks.astro';
+import Headline from '~/components/Headline.astro';
+import Icon from '~/components/Icon.astro';
+import PostList from '~/components/PostList.astro';
+import SectionBar from '~/components/SectionBar.astro';
+import { SITE } from '~/configs/site';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { getPosts } from '~/lib/posts';
 import { personSchema, websiteSchema } from '~/lib/schema';
-import { labelChip, labelLink } from '~/lib/ui';
+import { grid12, iconLink, leaf, main, side } from '~/lib/ui';
 
 const latest = (await getPosts()).slice(0, 3);
 ---
 
 <BaseLayout schema={[websiteSchema(), personSchema()]}>
-  <HomeHero />
-  <section aria-labelledby="latest-title" class="pt-4">
-    <div class="flex h-11 items-center justify-between">
-      <h2 id="latest-title" class="font-mono text-meta uppercase text-primary">
-        Latest
-      </h2>
-      <a href="/blog" class:list={[labelLink, '-mr-2']}>
-        <span class={labelChip}>
-          All posts <span aria-hidden="true">→</span>
-        </span>
+  <Frame variant="full" magnification={400} dimmed={false}>
+    <p class="mb-[clamp(14px,0.03*var(--frame-h),32px)] text-lede uppercase">
+      <Bracketed>{SITE.author}, software engineer</Bracketed>
+    </p>
+    <Headline lines={['Notes on', 'building', 'software']}>
+      <span class="sr-only">,</span>{' '}
+      <span class="mt-[clamp(16px,0.034*var(--frame-h),36px)] block font-mono text-lede font-normal tracking-normal whitespace-normal font-stretch-100%">
+        <Bracketed>and the craft behind it</Bracketed>
+      </span>
+    </Headline>
+    <FrameLinks slot="foot">
+      <a href="#latest" class={iconLink}>
+        Latest <Icon name="arrow-down" />
       </a>
-    </div>
-    <div class="mt-4">
-      <PostGrid posts={latest} headingLevel={3} emptyText="No posts yet." />
-    </div>
-  </section>
+    </FrameLinks>
+  </Frame>
+  <div class={leaf}>
+    <section
+      aria-label="About"
+      class={`${grid12} items-baseline gap-y-5 px-pad py-section`}
+    >
+      <p class={`${side} uppercase`}>Malang, Indonesia</p>
+      <p
+        class={`${main} max-w-[21em] font-display text-intro font-medium text-pretty`}
+      >
+        My name is <strong class="font-extrabold">Akmal</strong>, a software
+        engineer based in Malang, Indonesia. I love building things for the web.{' '}
+        <span class="text-bone-dim">
+          Write code, read books, and play games.
+        </span>
+      </p>
+    </section>
+    <section id="latest" aria-labelledby="latest-title">
+      <SectionBar id="latest-title" title="Latest" rule>
+        <a href="/blog" class={iconLink}>
+          All posts <Icon name="arrow-right" />
+        </a>
+      </SectionBar>
+      <PostList posts={latest} headingLevel={3} />
+    </section>
+  </div>
 </BaseLayout>

@@ -10,6 +10,7 @@ export default defineConfig([
     '.vercel/**',
     'node_modules/**',
     '.omp/**',
+    'design/**',
   ]),
   js.configs.recommended,
   ...tseslint.configs.recommended,

@@ -1,27 +1,35 @@
 ---
-import SocialLinks from '~/components/SocialLinks.astro';
-import { labelChip, labelLink } from '~/lib/ui';
+import ExternalLink from '~/components/ExternalLink.astro';
+import Keyword from '~/components/Keyword.astro';
+import { SITE } from '~/configs/site';
 
 const year = new Date().getFullYear();
 ---
 
-<footer class="border-t-2 border-foreground">
-  <div class="mx-auto flex w-full max-w-shell flex-col gap-y-1 px-5 py-6 md:flex-row md:items-center md:justify-between md:px-8 lg:px-10">
-    <p class="font-mono text-meta uppercase text-muted-foreground">
-      Made by Gvstang — {year}
-    </p>
-    <nav aria-label="Footer">
-      <ul
-        role="list"
-        class="-ml-2 flex flex-wrap items-center gap-x-2 md:-mr-2 md:ml-0"
-      >
-        <li>
-          <a href="/feed.xml" class={labelLink}>
-            <span class={labelChip}>RSS</span>
-          </a>
-        </li>
-        <SocialLinks />
-      </ul>
-    </nav>
-  </div>
+<footer class="flex flex-wrap items-center justify-between gap-x-7 gap-y-1 px-pad pt-5 pb-2 text-bone-dim uppercase">
+  <p>
+    Made by {SITE.name} — {year}
+  </p>
+  <Keyword class="inline-flex lg:hidden" />
+  <nav aria-label="Footer">
+    <ul role="list" class="flex flex-wrap items-center gap-x-7 gap-y-1">
+      <li>
+        <ExternalLink href="/feed.xml" label="RSS" class="hover:text-bone" />
+      </li>
+      <li>
+        <ExternalLink
+          href={SITE.links.github}
+          label="GitHub"
+          class="hover:text-bone"
+        />
+      </li>
+      <li>
+        <ExternalLink
+          href={SITE.links.linkedin}
+          label="LinkedIn"
+          class="hover:text-bone"
+        />
+      </li>
+    </ul>
+  </nav>
 </footer>

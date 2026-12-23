@@ -1,0 +1,56 @@
+---
+interface Props {
+  class?: string;
+}
+
+const { class: className = 'inline-flex' } = Astro.props;
+---
+
+<button
+  type="button"
+  data-keyword
+  class:list={[
+    'group/keyword min-h-11 items-center gap-[0.6em] normal-case active:translate-y-px',
+    className,
+  ]}
+>
+  <span aria-hidden="true">[</span>
+  <span
+    data-keyword-text
+    class="underline decoration-1 underline-offset-5 group-hover/keyword:decoration-3"
+  >
+    await
+  </span>
+  <span aria-hidden="true">]</span>
+  <span class="sr-only">Shuffle keyword</span>
+</button>
+
+<script>
+  import { WORDS } from '~/lib/constants';
+
+  const KEY = 'gv:keyword';
+  const buttons = document.querySelectorAll('[data-keyword]');
+  const texts = document.querySelectorAll('[data-keyword-text]');
+  let word = 'await';
+
+  // Every keyword on the page shows the same word.
+  const show = (next: string) => {
+    word = next;
+    for (const text of texts) text.textContent = next;
+  };
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const options = WORDS.filter((option) => option !== word);
+
+      show(options[Math.floor(Math.random() * options.length)]);
+      sessionStorage.setItem(KEY, word);
+    });
+  }
+
+  // Storage access throws when the browser blocks site data, so it comes last
+  // here and in the click handler: the shuffle itself still works.
+  const stored = sessionStorage.getItem(KEY);
+
+  if (stored && WORDS.includes(stored)) show(stored);
+</script>

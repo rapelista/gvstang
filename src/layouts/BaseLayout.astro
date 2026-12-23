@@ -15,15 +15,14 @@ export type Props = BaseHeadProps;
     <BaseHead {...Astro.props} />
   </head>
   <body>
-    <a href="#main" class="skip-link">
+    <a
+      href="#main"
+      class="fixed top-0 left-0 z-40 -translate-y-[110%] bg-bone px-4.5 py-3.5 text-deep uppercase focus:translate-y-0"
+    >
       Skip to content
     </a>
     <SiteHeader />
-    <main
-      id="main"
-      tabindex="-1"
-      class="mx-auto w-full max-w-shell flex-1 px-5 pb-24 md:px-8 lg:px-10"
-    >
+    <main id="main" tabindex="-1" class="flex-1">
       <slot />
     </main>
     <SiteFooter />

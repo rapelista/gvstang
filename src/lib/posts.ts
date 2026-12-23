@@ -38,6 +38,14 @@ export async function getPosts(): Promise<Post[]> {
   );
 }
 
+/** The next older post, wrapping to the newest; none if it is the only one. */
+export async function getNextPost(post: Post): Promise<Post | undefined> {
+  const posts = await getPosts();
+  const i = posts.findIndex(({ id }) => id === post.id);
+
+  return posts.length > 1 ? posts[(i + 1) % posts.length] : undefined;
+}
+
 /** Unique by slug, A→Z by label; count = number of posts carrying the tag. */
 export async function getAllTags(): Promise<TagWithCount[]> {
   const tags = new Map<string, TagWithCount>();

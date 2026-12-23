@@ -1,0 +1,50 @@
+---
+import ExternalLink from '~/components/ExternalLink.astro';
+import { SITE } from '~/configs/site';
+import { footCell } from '~/lib/ui';
+---
+
+<p class={`${footCell} col-span-4 col-start-3 flex gap-[0.6em] lg:col-start-5`}>
+  <span>Malang</span>
+  <span aria-hidden="true">[</span>
+  <span
+    aria-hidden="true"
+    class="size-1.75 bg-bone motion-safe:animate-blink"
+  ></span>
+  <time data-clock>--:--:--</time>
+  <span>WIB</span>
+  <span aria-hidden="true">]</span>
+</p>
+<div
+  class={`${footCell} col-start-7 -col-end-1 flex justify-between gap-3 max-sm:basis-full lg:col-start-9`}
+>
+  {/* First link; defaults to the feed. */}
+  <slot>
+    <ExternalLink href="/feed.xml" label="RSS" />
+  </slot>
+  <ExternalLink href={SITE.links.github} label="GitHub" />
+  <ExternalLink href={SITE.links.linkedin} label="LinkedIn" />
+</div>
+
+<script>
+  // Always Malang time (WIB, UTC+7), whatever the visitor's timezone.
+  const clock = document.querySelector<HTMLTimeElement>('[data-clock]');
+
+  if (clock) {
+    const format = new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Jakarta',
+      timeStyle: 'medium',
+      hourCycle: 'h23',
+    });
+
+    const tick = () => {
+      const text = format.format(new Date());
+
+      clock.textContent = text;
+      clock.dateTime = `${text}+07:00`;
+      setTimeout(tick, 1000 - (Date.now() % 1000));
+    };
+
+    tick();
+  }
+</script>

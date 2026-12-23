@@ -1,0 +1,39 @@
+---
+import type { TocEntry, TocItem } from '~/lib/toc';
+
+interface Props {
+  items: TocItem[];
+  lang: 'en' | 'id';
+}
+
+const { items, lang } = Astro.props;
+
+/** `--toc-y` is the link's vertical padding, set by the surrounding nav. */
+const link =
+  'relative block py-(--toc-y) pl-4.5 font-display text-toc text-bone-dim transition-colors duration-150 ease-out hover:text-bone focus-visible:-outline-offset-2 aria-[current=location]:font-semibold aria-[current=location]:text-bone';
+const marker =
+  'before:absolute before:top-[calc(var(--toc-y)+0.7em-4px)] before:left-0 before:size-2 before:scale-0 before:bg-bone before:transition-transform before:duration-150 before:ease-out aria-[current=location]:before:scale-100';
+
+const entry = ({ id }: TocEntry) => ({
+  href: `#${id}`,
+  class: `${link} ${marker}`,
+  'data-toc-link': true,
+});
+---
+
+<ol role="list" lang={lang}>
+  {items.map((item) => (
+    <li>
+      <a {...entry(item)}>{item.text}</a>
+      {item.children.length > 0 && (
+        <ol role="list" class="pl-4.5">
+          {item.children.map((child) => (
+            <li>
+              <a {...entry(child)}>{child.text}</a>
+            </li>
+          ))}
+        </ol>
+      )}
+    </li>
+  ))}
+</ol>

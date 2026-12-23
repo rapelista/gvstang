@@ -1,14 +1,16 @@
 ---
-import PageHeader from '~/components/PageHeader.astro';
-import PostGrid from '~/components/PostGrid.astro';
+import Bracketed from '~/components/Bracketed.astro';
+import Frame from '~/components/Frame.astro';
+import FrameLinks from '~/components/FrameLinks.astro';
+import Headline from '~/components/Headline.astro';
+import PostList from '~/components/PostList.astro';
 import TagFilter from '~/components/TagFilter.astro';
 import BaseLayout from '~/layouts/BaseLayout.astro';
 import { getAllTags, getPosts } from '~/lib/posts';
 import { breadcrumbSchema } from '~/lib/schema';
+import { leaf } from '~/lib/ui';
 
 const posts = await getPosts();
-const n = posts.length;
-const countLabel = `${n} ${n === 1 ? 'post' : 'posts'}`;
 ---
 
 <BaseLayout
@@ -21,7 +23,15 @@ const countLabel = `${n} ${n === 1 ? 'post' : 'posts'}`;
     ]),
   ]}
 >
-  <PageHeader kicker={['Archive', countLabel]} title="Blog" />
-  <TagFilter tags={await getAllTags()} />
-  <PostGrid posts={posts} headingLevel={2} emptyText="No posts yet." />
+  <Frame variant="half" magnification={200}>
+    <p class="mb-[clamp(14px,0.03*var(--frame-h),32px)] text-lede uppercase">
+      <Bracketed>Archive</Bracketed>
+    </p>
+    <Headline lines={['Blog']} size="one" />
+    <FrameLinks slot="foot" />
+  </Frame>
+  <div class={leaf}>
+    <TagFilter tags={await getAllTags()} count={posts.length} />
+    <PostList posts={posts} headingLevel={2} />
+  </div>
 </BaseLayout>

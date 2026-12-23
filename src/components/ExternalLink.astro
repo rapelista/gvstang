@@ -1,0 +1,23 @@
+---
+import Icon from '~/components/Icon.astro';
+import { iconLink } from '~/lib/ui';
+
+interface Props {
+  href: string;
+  label: string;
+  class?: string;
+}
+
+const { href, label, class: className } = Astro.props;
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class:list={[iconLink, className]}
+>
+  {label}
+  <Icon name="arrow-up-right" />
+  <span class="sr-only">(opens in a new tab)</span>
+</a>
