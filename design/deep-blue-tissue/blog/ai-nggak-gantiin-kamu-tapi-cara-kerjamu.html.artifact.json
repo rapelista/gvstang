@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "blog/ai-nggak-gantiin-kamu-tapi-cara-kerjamu.html",
+  "entry": "blog/ai-nggak-gantiin-kamu-tapi-cara-kerjamu.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-12-23T09:34:22.575Z",
+  "updatedAt": "2026-12-23T09:34:22.575Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}

@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Nggak Gantiin Kamu, tapi Cara Kerjamu — Gvstang</title>
+<meta name="description" content="AI tidak menggantikan pekerjaanmu — yang berubah adalah cara tim bekerja. Recap satu tahun mengamati capacity gap, hiring, dan redesign workflow karena AI.">
+<meta name="author" content="Farih Akmal Haqiqi">
+<link rel="canonical" href="https://akmal.is-a.dev/blog/ai-nggak-gantiin-kamu-tapi-cara-kerjamu">
+<meta property="og:site_name" content="Gvstang">
+<meta property="og:title" content="AI Nggak Gantiin Kamu, tapi Cara Kerjamu — Gvstang">
+<meta property="og:description" content="AI tidak menggantikan pekerjaanmu — yang berubah adalah cara tim bekerja. Recap satu tahun mengamati capacity gap, hiring, dan redesign workflow karena AI.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://akmal.is-a.dev/blog/ai-nggak-gantiin-kamu-tapi-cara-kerjamu">
+<meta name="theme-color" content="#15181d">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-8 -5.5 36 36'%3E%3Cpath fill='%23040a1c' d='M-8-5.5h36v36H-8z'/%3E%3Cpath fill='%23f4f7fb' d='M5 0h15v5H5zM0 5h5v15H0zM10 10h10v5H10zM15 15h5v5h-5zM5 20h15v5H5z'/%3E%3C/svg%3E">
+<link rel="alternate" type="application/rss+xml" title="Gvstang" href="https://akmal.is-a.dev/feed.xml">
+<link rel="preload" href="../assets/fonts/archivo-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/tissue/brain-blue-100x.webp" as="image" type="image/webp">
+<link rel="stylesheet" href="../assets/site.css">
+<script src="../assets/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="site-nav" id="site-nav">
+  <nav class="nav" id="nav" aria-label="Main">
+    <div class="bar">
+      <a class="home" href="../index.html" aria-label="Gvstang, home">
+        <svg viewBox="0 0 20 25" fill="currentColor" shape-rendering="crispEdges" aria-hidden="true"><path d="M5 0h15v5H5zM0 5h5v15H0zM10 10h10v5H10zM15 15h5v5h-5zM5 20h15v5H5z"/></svg>
+      </a>
+      <p class="status">[ 02 ] Blog</p>
+      <button class="toggle" id="toggle" type="button" aria-expanded="false" aria-controls="panel" aria-label="Open menu">
+        <svg class="od-icon i-open" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h18M2 11h18M2 17h18"/></svg>
+        <svg class="od-icon i-close" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 4l14 14M18 4L4 18"/></svg>
+      </button>
+    </div>
+    <div class="panel" id="panel" hidden>
+      <ul>
+        <li><a class="item" href="../index.html"><span>01</span><b>Home</b><span class="mag"><i class="dot"></i>400×</span></a></li>
+        <li><a class="item" href="../blog.html" aria-current="true"><span>02</span><b>Blog</b><span class="mag"><i class="dot"></i>200×</span></a></li>
+        <li><a class="item" href="https://github.com/rapelista" target="_blank" rel="noopener noreferrer"><span>03</span><b>GitHub</b><span class="mag"><svg class="od-icon" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 9l7-7M3.5 2H9v5.5"/></svg><span class="vh">(opens in a new tab)</span></span></a></li>
+        <li><a class="item" href="https://www.linkedin.com/in/farihakmal" target="_blank" rel="noopener noreferrer"><span>04</span><b>LinkedIn</b><span class="mag"><svg class="od-icon" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 9l7-7M3.5 2H9v5.5"/></svg><span class="vh">(opens in a new tab)</span></span></a></li>
+        <li><a class="item" href="https://akmal.is-a.dev/feed.xml" target="_blank" rel="noopener noreferrer"><span>05</span><b>RSS</b><span class="mag"><svg class="od-icon" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 9l7-7M3.5 2H9v5.5"/></svg><span class="vh">(opens in a new tab)</span></span></a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main id="content" tabindex="-1">
+<article>
+
+<header class="frame frame--post is-dimmed" id="frame">
+  <div class="tissue">
+    <img src="../assets/tissue/brain-blue-100x.webp" width="2304" height="1296" fetchpriority="high" decoding="async" style="--focus: 62%"
+         alt="Microscope view of cerebellum tissue at 100×, silver stained, shown in deep blue.">
+  </div>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="reticle" id="reticle" aria-hidden="true"><i class="rx"></i><i class="ry"></i></div>
+  <div class="sheet">
+    <div class="spec"><button class="keyword" type="button" data-keyword><span aria-hidden="true">[</span><span data-keyword-text>await</span><span aria-hidden="true">]</span><span class="vh">Shuffle keyword</span></button></div>
+    <p class="readout" id="readout" aria-hidden="true">[ X 0000 / Y 0000 ]</p>
+
+    <div class="statement">
+      <ul class="tag-links od-cluster" aria-label="Tags">
+        <li><a href="../blog.html?tag=ai">AI</a></li>
+        <li><a href="../blog.html?tag=career">Career</a></li>
+        <li><a href="../blog.html?tag=productivity">Productivity</a></li>
+        <li><a href="../blog.html?tag=workflow">Workflow</a></li>
+      </ul>
+      <h1 class="headline headline--post" lang="id">AI Nggak Gantiin Kamu, tapi Cara Kerjamu</h1>
+    </div>
+
+    <div class="foot">
+      <p class="who">Gvstang</p>
+      <p class="scale">Brain, 100×</p>
+      <p class="date"><span class="vh">Published </span><time datetime="2026-08-01">01 Aug 2026</time></p>
+      <p class="reading">5 min read</p>
+      <p class="lang">Indonesian</p>
+    </div>
+  </div>
+</header>
+
+<div class="leaf">
+  <div class="cols article">
+    <nav class="side toc toc-wide" aria-labelledby="toc-title">
+      <h2 class="toc-title" id="toc-title">[ Contents ]</h2>
+      <ol lang="id">
+        <li><a href="#sebelum-mulai">Sebelum Mulai</a></li>
+        <li><a href="#mitos-vs-realita">Mitos vs Realita</a></li>
+        <li><a href="#yang-sebenarnya-terjadi">Yang Sebenarnya Terjadi</a>
+          <ol>
+            <li><a href="#1-leadership-mulai-me-redesign-workflow">1. Leadership mulai me-redesign workflow</a></li>
+            <li><a href="#2-tidak-ada-phk-langsung">2. Tidak ada PHK langsung</a></li>
+            <li><a href="#3-jumlah-hiring-berkurang">3. Jumlah hiring berkurang</a></li>
+          </ol>
+        </li>
+        <li><a href="#hitung-angkanya">Hitung Angkanya</a></li>
+        <li><a href="#yang-digantikan-capacity-gap">Yang Digantikan: Capacity Gap</a></li>
+        <li><a href="#siklusnya">Siklusnya</a></li>
+        <li><a href="#catatan-penting">Catatan Penting</a></li>
+        <li><a href="#kesimpulannya">Kesimpulannya</a></li>
+      </ol>
+    </nav>
+
+    <div class="main">
+      <p class="lead" lang="id">AI tidak menggantikan pekerjaanmu — yang berubah adalah cara tim bekerja. Recap satu tahun mengamati capacity gap, hiring, dan redesign workflow karena AI.</p>
+
+      <details class="toc toc-compact">
+        <summary>Contents <svg class="od-icon v" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 1v14M1 8h14"/></svg><svg class="od-icon h" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M1 8h14"/></svg></summary>
+      <ol lang="id">
+        <li><a href="#sebelum-mulai">Sebelum Mulai</a></li>
+        <li><a href="#mitos-vs-realita">Mitos vs Realita</a></li>
+        <li><a href="#yang-sebenarnya-terjadi">Yang Sebenarnya Terjadi</a>
+          <ol>
+            <li><a href="#1-leadership-mulai-me-redesign-workflow">1. Leadership mulai me-redesign workflow</a></li>
+            <li><a href="#2-tidak-ada-phk-langsung">2. Tidak ada PHK langsung</a></li>
+            <li><a href="#3-jumlah-hiring-berkurang">3. Jumlah hiring berkurang</a></li>
+          </ol>
+        </li>
+        <li><a href="#hitung-angkanya">Hitung Angkanya</a></li>
+        <li><a href="#yang-digantikan-capacity-gap">Yang Digantikan: Capacity Gap</a></li>
+        <li><a href="#siklusnya">Siklusnya</a></li>
+        <li><a href="#catatan-penting">Catatan Penting</a></li>
+        <li><a href="#kesimpulannya">Kesimpulannya</a></li>
+      </ol>
+      </details>
+
+      <div class="prose" lang="id">
+<h2 id="sebelum-mulai">Sebelum Mulai</h2>
+<p>Tulisan ini bukan saran. Bukan keharusan. Bukan sesuatu yang wajib kamu ikuti.</p>
+<p>Yang kamu baca di sini adalah sebuah <strong>recap</strong> — kumpulan pengamatan dan
+pengalaman dari satu tahun terakhir, ketika perkembangan AI terjadi begitu pesat
+dan berdampak nyata pada cara orang bekerja.</p>
+<p>Setiap orang punya konteks yang berbeda: industri berbeda, ukuran tim berbeda,
+jenis pekerjaan berbeda. Ambil yang relevan, tinggalkan yang tidak.</p>
+<h2 id="mitos-vs-realita">Mitos vs Realita</h2>
+<p>Kalau kita bicara soal “AI menggantikan pekerjaan”, yang muncul di kepala
+kebanyakan orang biasanya begini:</p>
+<blockquote>
+<p>❌ <strong>Mitos</strong> — Masuk kantor besok, dapat surat PHK, posisi kamu diganti robot.</p>
+</blockquote>
+<p>Realitanya jauh lebih membosankan, dan justru itu masalahnya:</p>
+<blockquote>
+<p>✅ <strong>Realita</strong> — Prosesnya jauh lebih gradual dan subtle. Bukan PHK massal,
+tapi perubahan cara kerja.</p>
+</blockquote>
+<p>Tidak ada momen dramatis. Tidak ada pengumuman. Perubahannya terjadi pelan-pelan
+sampai suatu hari kamu sadar bahwa standar “normal” di tempat kerja sudah
+bergeser tanpa kamu ikut bergeser.</p>
+<h2 id="yang-sebenarnya-terjadi">Yang Sebenarnya Terjadi</h2>
+<p>Dari yang saya amati, polanya cenderung berulang dan terdiri dari tiga tahap.</p>
+<h3 id="1-leadership-mulai-me-redesign-workflow">1. Leadership mulai me-redesign workflow</h3>
+<p>Task yang dulunya butuh 3 orang, sekarang bisa di-<em>handle</em> 1 orang + AI. Ini
+biasanya tidak dimulai dari kebijakan besar — biasanya dimulai dari satu-dua
+orang yang diam-diam jauh lebih produktif, lalu cara kerjanya dijadikan standar
+baru.</p>
+<h3 id="2-tidak-ada-phk-langsung">2. Tidak ada PHK langsung</h3>
+<p>Ketika ada yang resign atau pindah, posisinya tidak langsung di-<em>backfill</em>. Tim
+mencoba jalan dulu tanpa orang itu. Kalau ternyata bisa — dan sering kali
+ternyata bisa — posisi itu tidak pernah dibuka lagi.</p>
+<h3 id="3-jumlah-hiring-berkurang">3. Jumlah hiring berkurang</h3>
+<p>Ini poin yang paling sering luput. <strong>Yang berubah bukan jumlah orang yang
+dipecat, tapi jumlah orang yang di-<em>hire</em>.</strong> Tidak ada yang kehilangan pekerjaan
+secara terlihat, tapi pintu masuknya menyempit.</p>
+<p>Karena tidak ada korban yang kelihatan, tidak ada yang membunyikan alarm.
+Padahal pergeserannya nyata.</p>
+<h2 id="hitung-angkanya">Hitung Angkanya</h2>
+<p>Bagian ini yang bikin logikanya sulit dibantah. Coba bandingkan dua kolom biaya
+ini dari sudut pandang orang yang memegang anggaran:</p>
+<table>
+<thead>
+<tr>
+<th>Langganan AI tier atas</th>
+<th>1 staff karyawan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>~$200/bulan (≈ Rp 3,3 juta)</td>
+<td>Rp 5–10 juta/bulan gaji pokok</td>
+</tr>
+<tr>
+<td>Tanpa BPJS, THR, tunjangan</td>
+<td>+ BPJS, THR, laptop, tools</td>
+</tr>
+<tr>
+<td>Tanpa onboarding</td>
+<td>+ biaya rekrutmen &amp; onboarding</td>
+</tr>
+<tr>
+<td>Tanpa learning curve</td>
+<td>+ learning curve beberapa bulan</td>
+</tr>
+<tr>
+<td>Bisa berhenti kapan saja</td>
+<td>Komitmen jangka panjang</td>
+</tr>
+</tbody>
+</table>
+<p>Dan dalam banyak kasus, satu langganan seperti itu di tangan orang yang tahu
+cara memakainya bisa menghasilkan output setara beberapa orang untuk jenis
+pekerjaan tertentu.</p>
+<p>Saya tidak menulis ini untuk merayakannya. Saya menulisnya karena ini
+perhitungan yang sedang dilakukan banyak orang di posisi pengambil keputusan,
+entah kita suka atau tidak. Lebih baik kita tahu perhitungannya daripada kaget
+belakangan.</p>
+<p>Satu catatan penting: angka ini hanya masuk akal untuk pekerjaan yang memang
+bisa di-<em>leverage</em> AI. Bukan semua pekerjaan. Tapi daftarnya bertambah panjang
+lebih cepat dari yang kebanyakan orang kira.</p>
+<h2 id="yang-digantikan-capacity-gap">Yang Digantikan: Capacity Gap</h2>
+<p>Ini inti dari seluruh tulisan ini.</p>
+<p><strong>Bukan orangnya yang digantikan. Tapi kesenjangan kapasitas kerja.</strong></p>
+<p>Dulu:</p>
+<pre tabindex="0" data-language="text"><code><span>1 Project = 1 PM + 1 Analyst + 1 Content Writer</span></code></pre>
+<p>Sekarang:</p>
+<pre tabindex="0" data-language="text"><code><span>1 Project = 1 orang yang kuasai AI, cover ketiga peran di atas</span></code></pre>
+<p>Orang itu bukan <em>superhuman</em>. Dia tidak lebih pintar dari tiga orang yang dia
+gantikan. Yang berubah adalah <strong>workflow-nya</strong> — dia punya cara kerja yang
+membuat tiga peran itu muat dalam satu kepala, karena bagian yang mekanis sudah
+dia delegasikan.</p>
+<p>Perbedaannya bukan bakat. Perbedaannya cara kerja. Dan cara kerja itu bisa
+dipelajari — itu kabar baiknya.</p>
+<h2 id="siklusnya">Siklusnya</h2>
+<p>Kalau dirangkai, polanya membentuk siklus yang cukup konsisten:</p>
+<pre tabindex="0" data-language="text"><code><span>Optimize Workflow</span>
+<span>      ↓</span>
+<span>Pause Hiring</span>
+<span>      ↓</span>
+<span>Maximize AI Adoption</span>
+<span>      ↓</span>
+<span>Business Result Naik</span>
+<span>      ↓</span>
+<span>Resume Hiring (AI-native)</span>
+<span>      ↓</span>
+<span>   (ulangi)</span></code></pre>
+<p>Hasil akhirnya: ketika hiring dibuka lagi, semua orang baru langsung <em>onboard</em>
+ke workflow yang sudah AI-native sejak hari pertama. Tim yang terbentuk lebih
+<em>lean</em>, lebih efisien, dan output-nya lebih tinggi dari sebelumnya.</p>
+<p>Yang perlu digarisbawahi: siklus ini tidak kembali ke titik awal. Setelah
+putaran pertama, standar “produktif” sudah naik permanen. Orang yang masuk
+setelahnya tidak pernah tahu ada standar yang lebih rendah sebelumnya.</p>
+<h2 id="catatan-penting">Catatan Penting</h2>
+<p>Ini bagian yang paling tidak nyaman untuk ditulis, tapi paling perlu
+disampaikan.</p>
+<p>Ketika organisasi tempat kamu bekerja sudah bergerak ke arah AI-first, dan kamu
+memilih untuk tidak mau belajar atau beradaptasi — itu bukan posisi yang aman.</p>
+<p>Dan alasannya bukan yang biasa ditakutkan orang:</p>
+<blockquote>
+<p><strong>Bukan digantikan AI. Tapi digantikan orang lain yang bisa kerja dengan AI.</strong></p>
+</blockquote>
+<p>AI tidak melamar posisi kamu. Manusia lain yang melamar — dan dia datang dengan
+<em>leverage</em> yang tidak kamu punya. Kompetisinya tetap antar manusia, cuma alat
+yang dibawanya berbeda.</p>
+<h2 id="kesimpulannya">Kesimpulannya</h2>
+<p><strong>Adapt or get left behind.</strong></p>
+<p>Empat hal yang saya harap tersisa setelah kamu selesai baca:</p>
+<ol>
+<li>Yang “digantikan” itu bukan orangnya — tapi cara kerjanya.</li>
+<li>AI tidak menghilangkan pekerjaan, tapi mengubah siapa yang dibutuhkan.</li>
+<li>Orang yang menguasai AI jadi jauh lebih berharga dari sebelumnya, bukan
+sebaliknya.</li>
+<li>Adaptasi sekarang, sebelum gap-nya terlalu lebar untuk dikejar.</li>
+</ol>
+<p>Poin ketiga sengaja saya taruh di situ, karena tulisan ini gampang dibaca
+sebagai tulisan pesimistis. Padahal maksudnya kebalikannya: kalau perbedaannya
+ada di cara kerja dan bukan di bakat, artinya ini sesuatu yang bisa kamu
+pelajari mulai minggu ini juga.</p>
+<p>Tidak perlu menunggu izin, tidak perlu menunggu kebijakan resmi. Ambil satu
+pekerjaan rutin yang paling kamu benci minggu ini, dan cari tahu bagaimana
+menyelesaikannya dengan cara yang berbeda. Ulangi minggu depan. Dalam beberapa
+bulan, itu sudah jadi cara kerja baru kamu.</p>
+<p>Gap yang sedang terbentuk itu nyata. Tapi selama masih terbentuk, masih bisa
+disusul.</p>
+<hr>
+<p><em>Tulisan ini adaptasi dari materi sharing internal yang saya bawakan, ditulis
+ulang untuk konsumsi umum. Semua observasi di sini bersifat personal — kalau
+pengalamanmu berbeda, saya justru ingin dengar.</em></p>
+      </div>
+    </div>
+  </div>
+</div>
+
+</article>
+
+<aside class="leaf" aria-labelledby="next-title">
+  <div class="section-bar">
+    <h2 id="next-title">[ Read next ]</h2>
+    <a class="text-link" href="../blog.html"><svg class="od-icon" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M10 5.5H1M5 1.5l-4 4 4 4"/></svg> All posts</a>
+  </div>
+      <article class="post" data-tags="typescript react-query tanstack-query">
+        <div class="post-meta">
+          <p><time datetime="2025-09-26">26 Sep 2025</time></p>
+          <p>3 min read</p>
+          <p>English</p>
+        </div>
+        <div class="post-main">
+          <h3 class="post-title" lang="en"><a href="react-query-default-queryfn.html">Simplify React Query: a typed default <span class="keep-case">queryFn</span></a></h3>
+          <p class="post-text" lang="en">Stop repeating queryFn in every useQuery. Set a typed default queryFn on the QueryClient and derive requests from query keys for cleaner React Query code.</p>
+          <ul class="tags od-cluster" aria-label="Tags"><li>TypeScript</li><li>React Query</li><li>TanStack Query</li></ul>
+        </div>
+        <span class="post-arrow"><svg class="od-icon" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 11h18M12 3l8 8-8 8"/></svg></span>
+      </article>
+</aside>
+
+</main>
+
+<footer class="site-foot">
+  <p>Made by Gvstang — 2026</p>
+  <button class="keyword" type="button" data-keyword><span aria-hidden="true">[</span><span data-keyword-text>await</span><span aria-hidden="true">]</span><span class="vh">Shuffle keyword</span></button>
+  <nav class="links od-cluster" aria-label="Footer">
+    <a href="https://akmal.is-a.dev/feed.xml" target="_blank" rel="noopener noreferrer">RSS <svg class="od-icon" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 9l7-7M3.5 2H9v5.5"/></svg><span class="vh">(opens in a new tab)</span></a>
+    <a href="https://github.com/rapelista" target="_blank" rel="noopener noreferrer">GitHub <svg class="od-icon" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 9l7-7M3.5 2H9v5.5"/></svg><span class="vh">(opens in a new tab)</span></a>
+    <a href="https://www.linkedin.com/in/farihakmal" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="od-icon" viewBox="0 0 11 11" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 9l7-7M3.5 2H9v5.5"/></svg><span class="vh">(opens in a new tab)</span></a>
+  </nav>
+</footer>
+
+</body>
+</html>

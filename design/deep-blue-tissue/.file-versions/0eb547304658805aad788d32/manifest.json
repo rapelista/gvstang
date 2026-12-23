@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 2,
+  "fileName": "index.html",
+  "currentVersionId": "2f80ab83-1eed-493a-81a3-8b7f600649f7",
+  "entries": [
+    {
+      "id": "253b716b-ea46-4c32-9c42-f2df17e41600",
+      "fileName": "index.html",
+      "version": 1,
+      "label": "Version 1",
+      "createdAt": 1798018473621,
+      "source": "ai",
+      "prompt": "ingin design ini diapply untuk personal website https://akmal.is-a.dev yang berisikan blog",
+      "size": 10807,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0001-253b716b-ea46-4c32-9c42-f2df17e41600.html",
+      "promptSource": "message",
+      "contentDigest": "7caad0edd44cd4d789e26834f8faaf5f31722e17ee424f0405344bb7bbd67d45"
+    },
+    {
+      "id": "2f80ab83-1eed-493a-81a3-8b7f600649f7",
+      "fileName": "index.html",
+      "version": 2,
+      "label": "Version 2",
+      "createdAt": 1798018758271,
+      "source": "ai",
+      "prompt": "ganti \"muscle\" menjadi \"brain\"",
+      "size": 10735,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0002-2f80ab83-1eed-493a-81a3-8b7f600649f7.html",
+      "contentDigest": "e21c2047c3047f54dd3a797543c0a32e4550c949d5d0146cb4cdea9e790e93b8",
+      "promptSource": "message"
+    }
+  ]
+}

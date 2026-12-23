@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 2,
+  "fileName": "blog/ai-nggak-gantiin-kamu-tapi-cara-kerjamu.html",
+  "currentVersionId": "a2a8d65d-5dc8-47a3-a718-158cfafc4e62",
+  "entries": [
+    {
+      "id": "95dbbf32-979a-4cf1-a85b-78d8f986288e",
+      "fileName": "blog/ai-nggak-gantiin-kamu-tapi-cara-kerjamu.html",
+      "version": 1,
+      "label": "Version 1",
+      "createdAt": 1798018473620,
+      "source": "ai",
+      "prompt": "ingin design ini diapply untuk personal website https://akmal.is-a.dev yang berisikan blog",
+      "size": 18761,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0001-95dbbf32-979a-4cf1-a85b-78d8f986288e.html",
+      "promptSource": "message",
+      "contentDigest": "8f1a53a410f3c3a4eb0dea31ac723722041f7999b6891ca28b39084b1507b124"
+    },
+    {
+      "id": "a2a8d65d-5dc8-47a3-a718-158cfafc4e62",
+      "fileName": "blog/ai-nggak-gantiin-kamu-tapi-cara-kerjamu.html",
+      "version": 2,
+      "label": "Version 2",
+      "createdAt": 1798018758271,
+      "source": "ai",
+      "prompt": "ganti \"muscle\" menjadi \"brain\"",
+      "size": 18773,
+      "mime": "text/html; charset=utf-8",
+      "kind": "html",
+      "contentPath": "0002-a2a8d65d-5dc8-47a3-a718-158cfafc4e62.html",
+      "contentDigest": "a5d3f2ff52b22d809a6b90e9fba467224d5526d569ec6b1b91969192eb7dc0e2",
+      "promptSource": "message"
+    }
+  ]
+}

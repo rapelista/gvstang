@@ -1,0 +1,102 @@
+{
+  "images": [
+    {
+      "file": "assets/tissue/brain-blue-400x.webp",
+      "title": "Cerebellum Cross Section",
+      "magnification": "400x",
+      "stain": "Silver impregnation",
+      "author": "Berkshire Community College Bioscience Image Library (bccoer)",
+      "source": "https://www.flickr.com/photos/146824358@N03/28184897798",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Enlarged from 1024 px, light and dark inverted, regraded to deep blue"
+    },
+    {
+      "file": "assets/tissue/brain-blue-200x.webp",
+      "title": "Cerebellum Cross Section",
+      "magnification": "200x",
+      "stain": "Silver impregnation",
+      "author": "Berkshire Community College Bioscience Image Library (bccoer)",
+      "source": "https://www.flickr.com/photos/146824358@N03/42013392572",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Enlarged from 1024 px, light and dark inverted, regraded to deep blue"
+    },
+    {
+      "file": "assets/tissue/brain-blue-100x.webp",
+      "title": "Cerebellum Cross Section",
+      "magnification": "100x",
+      "stain": "Silver impregnation",
+      "author": "Berkshire Community College Bioscience Image Library (bccoer)",
+      "source": "https://www.flickr.com/photos/146824358@N03/27187962937",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Enlarged from 1024 px, light and dark inverted, regraded to deep blue"
+    },
+    {
+      "file": "assets/tissue/brain-blue-40x.webp",
+      "title": "Cerebellum Cross Section",
+      "magnification": "40x",
+      "stain": "Silver impregnation",
+      "author": "Berkshire Community College Bioscience Image Library (bccoer)",
+      "source": "https://www.flickr.com/photos/146824358@N03/40559391653",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Enlarged from 1024 px, light and dark inverted, regraded to deep blue"
+    },
+    {
+      "file": "assets/tissue/muscle-blue-400x.webp",
+      "title": "Muscle Tissue: Cross Section Whole Skeletal Muscle",
+      "magnification": "400x",
+      "author": "Berkshire Community College Bioscience Image Library (bccoer)",
+      "source": "https://www.flickr.com/photos/146824358@N03/41241955204",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Enlarged from 1024 px, regraded to deep blue, relit, rotated 180 degrees"
+    },
+    {
+      "file": "assets/tissue/muscle-blue-200x.webp",
+      "title": "Muscle Tissue: Cross Section Whole Skeletal Muscle",
+      "magnification": "200x",
+      "author": "Berkshire Community College Bioscience Image Library (bccoer)",
+      "source": "https://www.flickr.com/photos/146824358@N03/41241953624",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Enlarged from 1024 px, regraded to deep blue, relit"
+    },
+    {
+      "file": "assets/tissue/muscle-blue-100x.webp",
+      "title": "Muscle Tissue: Cross Section Whole Skeletal Muscle",
+      "magnification": "100x",
+      "author": "Berkshire Community College Bioscience Image Library (bccoer)",
+      "source": "https://www.flickr.com/photos/146824358@N03/28089115828",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Enlarged from 1024 px, regraded to deep blue, relit"
+    },
+    {
+      "file": "assets/tissue/muscle-blue-40x.webp",
+      "title": "Muscle Tissue: Cross Section Whole Skeletal Muscle",
+      "magnification": "40x",
+      "author": "Berkshire Community College Bioscience Image Library (bccoer)",
+      "source": "https://www.flickr.com/photos/146824358@N03/28089115068",
+      "license": "CC0 1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "changes": "Enlarged from 1024 px, regraded to deep blue, relit, rotated 180 degrees"
+    }
+  ],
+  "fonts": [
+    {
+      "file": "assets/fonts/archivo-latin-var.woff2",
+      "name": "Archivo",
+      "source": "https://fonts.google.com/specimen/Archivo",
+      "license": "SIL Open Font License 1.1"
+    },
+    {
+      "file": "assets/fonts/jetbrains-mono-latin-var.woff2",
+      "name": "JetBrains Mono",
+      "source": "https://fonts.google.com/specimen/JetBrains+Mono",
+      "license": "SIL Open Font License 1.1"
+    }
+  ]
+}
