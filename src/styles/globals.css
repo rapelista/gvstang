@@ -136,23 +136,12 @@
   --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
 
   --animate-settle: settle 400ms var(--ease-enter) backwards;
-  --animate-drift: drift 48s ease-in-out infinite alternate;
   --animate-rise: rise 400ms var(--ease-enter) backwards;
   --animate-blink: blink 1s steps(1, end) 5;
 
   @keyframes settle {
     from {
       transform: scale(1.06);
-    }
-  }
-
-  @keyframes drift {
-    from {
-      transform: translate3d(-1.2%, -0.8%, 0);
-    }
-
-    to {
-      transform: translate3d(1.2%, 0.9%, 0);
     }
   }
 
